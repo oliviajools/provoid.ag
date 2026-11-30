@@ -431,4 +431,50 @@ export const TEMPLATES: Record<string, { label: string; items: Template[] }> = {
       },
     ],
   },
+  // Foliennummern passen zum Foliensatz "AG KI · Session 4: Echt jetzt?" mit 22 Folien (Stand 30.11.2026, ohne Quiz, mit Video).
+  "echt-jetzt-deepfakes": {
+    label: "Sitzung 4 (Jg. 11/12): Echt jetzt? Rückblick, Abi-Projekt, Deepfakes",
+    items: [
+      {
+        title: "Mission: Würdest du einen Fake erkennen?", kind: "grid", slide: 3, until_slide: 3, reveal_slide: null,
+        rows: ["Würdest du merken, wenn ein Video nicht echt ist?"],
+        options: ["ja, sicher", "wahrscheinlich", "eher nicht", "keine Ahnung"], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Rückblick: Dein Denkpartner im Einsatz", kind: "wall", slide: 6, until_slide: 6, reveal_slide: null,
+        rows: ["Hat geholfen", "Hat genervt"],
+        options: [], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Brainstorming: Lernen fürs Abi", kind: "wall", slide: 9, until_slide: 9, reveal_slide: null,
+        rows: ["Wo hakt es bei dir?", "Was könnte eine KI tun, ohne für dich zu denken?"],
+        options: [], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Fall Hongkong: Was würdest du tun?", kind: "grid", slide: 12, until_slide: 12, reveal_slide: null,
+        rows: ["Der Finanzchef bittet dich im Videocall um die geheime Überweisung. Was tust du?"],
+        options: ["überweisen", "erst nachfragen", "ablehnen"], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Beobachtungsauftrag: Arups IT-Chef erzählt", kind: "text", slide: 14, until_slide: 14, reveal_slide: null,
+        rows: ["Wurde bei Arup ein Computer gehackt?", "Wie lange brauchte Greig für einen Deepfake von sich selbst?", "Was rät er allen, die Videocalls machen?"],
+        options: [], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Woran hätte er es merken können?", kind: "wall", slide: 15, until_slide: 15, reveal_slide: null,
+        rows: ["Im Video", "Außerhalb des Videos"],
+        options: [], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Mission noch einmal: Würdest du einen Fake erkennen?", kind: "grid", slide: 19, until_slide: 19, reveal_slide: null,
+        rows: ["Würdest du merken, wenn ein Video nicht echt ist?"],
+        options: ["ja, sicher", "wahrscheinlich", "eher nicht", "keine Ahnung"], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Wochenauftrag: Ein Fake im Alltag", kind: "text", slide: 20, until_slide: null, reveal_slide: null,
+        rows: ["Wo ist dir diese Woche ein Fake begegnet? Ein Video, ein Bild oder eine Stimme.", "Woran hast du es erkannt, oder warum nicht?"],
+        options: [], solution: null, private: true, homework: true,
+      },
+    ],
+  },
 };
