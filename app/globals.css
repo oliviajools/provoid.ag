@@ -694,3 +694,59 @@ input[type="number"] {
   .dp-meta, .dp-felder { grid-template-columns: 1fr; }
   .dp-msg { max-width: 92%; }
 }
+
+/* AG-Fonds */
+.fonds-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); margin-top: 6px; }
+.fonds-tabs a { padding: 10px 16px; color: var(--muted); text-decoration: none; font-size: 15px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.fonds-tabs a:hover { color: var(--text); }
+.fonds-tabs a.on { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; }
+.kpi span { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
+.kpi b { font-family: var(--font-display), sans-serif; font-size: clamp(20px, 2.1vw, 27px); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpi small { color: var(--faint); font-size: 13px; }
+.pos { color: var(--ok) !important; }
+.neg { color: var(--danger) !important; }
+.warn-text { color: var(--warn); font-size: 13px; }
+.weight { height: 6px; background: var(--surface-2); width: 110px; margin-bottom: 4px; }
+.weight > div { height: 100%; background: var(--accent); }
+.weight > div.over { background: var(--danger); }
+.kreislauf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.kreislauf a { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--text); height: 100%; }
+.kreislauf a:hover { border-color: var(--accent); }
+.kreislauf b { font-size: 14px; }
+.kreislauf span { font-size: 12.5px; color: var(--faint); }
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.checks li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: 14.5px; color: var(--muted); }
+.checks li > span:first-child { font-weight: 700; }
+.checks li.ok > span:first-child { color: var(--ok); }
+.checks li.bad > span:first-child { color: var(--danger); }
+.checks li.bad { color: var(--text); }
+.kandidaten { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+.kandidat.kaufkandidat { border-color: var(--accent); }
+.kandidat.eher_nicht { opacity: .85; }
+.these { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; display: flex; flex-direction: column; gap: 2px; }
+.these p { color: var(--text); }
+.small-h { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+table.mini td { padding: 6px 8px; font-size: 13.5px; }
+.memo { display: flex; flex-direction: column; gap: 10px; color: var(--muted); max-width: 75ch; line-height: 1.6; }
+.memo .memo-h { color: var(--text); margin-top: 8px; }
+details.card > summary { padding: 14px 22px; cursor: pointer; color: var(--text); font-weight: 600; }
+.quellen { font-size: 14px; }
+.quellen a { color: var(--muted); word-break: break-word; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.inline-form { display: flex; gap: 6px; margin-top: 8px; }
+.inline-form input[type="text"] { width: 110px; padding: 7px 10px; font-size: 14px; }
+.agent-run .body { align-items: flex-start; }
+.spinner { width: 28px; height: 28px; border: 3px solid var(--surface-2); border-top-color: var(--accent); border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) { .spinner { animation: fonds-spin 1s linear infinite; } }
+@keyframes fonds-spin { to { transform: rotate(360deg); } }
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kreislauf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .kandidaten { grid-template-columns: 1fr; }
+}

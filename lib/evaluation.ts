@@ -82,6 +82,24 @@ export const EVALS: Record<string, EvalDef> = {
     ],
     parts: ["News", "Mission", "Kern", "Writing", "Outro"],
   },
+  "4": {
+    id: "4", title: "Evaluation Session 4", label: "Session 4: Wenn die KI erfindet (Halluzinationen)", scenarios: false,
+    topic: "warum eine KI Dinge erfindet und wie man sie dabei erwischt",
+    checks: [
+      { q: "Was ist eine Halluzination bei einer KI?", opts: ["Ein Fehler auf dem Bildschirm", "Eine Antwort, die überzeugend klingt, aber falsch oder erfunden ist", "Wenn die KI träumt", "Ein Virus im Programm"], correct: 1 },
+      { q: "Was hilft am besten gegen erfundene Quellen?", opts: ["Die KI fragen, ob sie sicher ist", "Die Quelle selbst öffnen und prüfen", "Die Frage höflicher stellen", "Eine längere Antwort verlangen"], correct: 1 },
+    ],
+    parts: ["News", "Mission", "Kern", "Spiel", "Outro"],
+  },
+  projekt: {
+    id: "projekt", title: "Evaluation: Dein KI-Projekt", label: "Projekt: Bauplan, Recherche und Vorstellung", scenarios: false,
+    topic: "wie man ein eigenes KI-Projekt plant",
+    checks: [
+      { q: "Womit fängt ein gutes KI-Projekt an?", opts: ["Mit dem coolsten KI-Werkzeug", "Mit einem echten Problem von echten Menschen", "Mit einem Namen und einem Logo", "Mit möglichst vielen Funktionen"], correct: 1 },
+      { q: "Was gehört nicht in die Anweisung für deine KI?", opts: ["Ihre Rolle", "Was sie nie tun darf", "Die Adressen deiner Mitschülerinnen und Mitschüler", "Ein Beispielgespräch"], correct: 2 },
+    ],
+    parts: ["News", "Bauplan", "Recherche", "Fremd-Check", "Vorstellung"],
+  },
 };
 
 export const TEMPO = ["zu langsam", "genau richtig", "zu schnell"] as const;

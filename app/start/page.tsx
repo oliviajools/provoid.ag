@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { sql } from "@/lib/db";
+import { fondsZugang } from "@/lib/invest/fonds";
 import { requireUser } from "@/lib/auth";
 import { nextGuest } from "@/lib/guests";
 import { Topbar } from "@/components/Topbar";
@@ -89,6 +90,7 @@ export default async function Start() {
   const [{ n: dpCount }] = await sql<{ n: number }[]>`select count(*)::int as n from denkpartner where user_id = ${user.id}`;
   const hasCompass = (await sql`select 1 from compass where user_id = ${user.id} and round = 1`).length > 0;
   const before = days !== null && days > 0;
+  const fonds = (await fondsZugang(user)).ok;
 
   return (
     <>
@@ -142,6 +144,12 @@ export default async function Start() {
               <p className="muted">Deine Bereiche auf einen Blick.</p>
             </div>
             <div className="tiles">
+              {fonds && (
+                <Link href="/fonds" className="card tile live-tile">
+                  <header><h3>AG-Fonds</h3><span className="chip live">Investment</span></header>
+                  <div className="body"><p>Euer Musterdepot im wikifolio mit Research-Agent: Kurse, Statut-Check, Order-Tickets und Abstimmung im Komitee.</p><span className="tile-cta">Zum Dashboard</span></div>
+                </Link>
+              )}
               {FEATURES.map((f) => f.href === "/kompass" ? (
                 <Link href={hasCompass ? "/kompass/karte" : f.href} className="card tile live-tile" key={f.title}>
                   <header><h3>{f.title}</h3><span className="chip live">{hasCompass ? "Ausgefüllt" : "Jetzt starten"}</span></header>

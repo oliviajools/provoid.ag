@@ -441,11 +441,6 @@ export const TEMPLATES: Record<string, { label: string; items: Template[] }> = {
         options: ["ja, sicher", "wahrscheinlich", "eher nicht", "keine Ahnung"], solution: null, private: false, homework: false,
       },
       {
-        title: "Rückblick: Dein Denkpartner im Einsatz", kind: "wall", slide: 6, until_slide: 6, reveal_slide: null,
-        rows: ["Hat geholfen", "Hat genervt"],
-        options: [], solution: null, private: false, homework: false,
-      },
-      {
         title: "Brainstorming: Lernen fürs Abi", kind: "wall", slide: 9, until_slide: 9, reveal_slide: null,
         rows: ["Wo hakt es bei dir?", "Was könnte eine KI tun, ohne für dich zu denken?"],
         options: [], solution: null, private: false, homework: false,
@@ -473,6 +468,74 @@ export const TEMPLATES: Record<string, { label: string; items: Template[] }> = {
       {
         title: "Wochenauftrag: Ein Fake im Alltag", kind: "text", slide: 20, until_slide: null, reveal_slide: null,
         rows: ["Wo ist dir diese Woche ein Fake begegnet? Ein Video, ein Bild oder eine Stimme.", "Woran hast du es erkannt, oder warum nicht?"],
+        options: [], solution: null, private: true, homework: true,
+      },
+    ],
+  },
+// Foliennummern passen zum Foliensatz "AG KI · Session 4: Wenn die KI erfindet" mit 21 Folien (Stand 01.12.2026, GymEpp).
+  "halluzinationen": {
+    label: "Sitzung 4 (GymEpp): Wenn die KI erfindet. Halluzinationen und Catch the AI",
+    items: [
+      {
+        title: "News: Anthropic tritt auf die Bremse", kind: "grid", slide: 3, until_slide: 3, reveal_slide: null,
+        rows: ["Anthropic verschiebt das Training seines nächsten Modells. Warum, glaubst du?"],
+        options: ["echte Sorge um Sicherheit", "geschickte Werbung", "beides", "weiß nicht"], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Mission: Was antwortet ChatGPT?", kind: "grid", slide: 4, until_slide: 4, reveal_slide: 5,
+        rows: ["Ein Anwalt fragt ChatGPT: „Gibt es diese Urteile wirklich?“ Was antwortet ChatGPT?"],
+        options: ["Nein, die sind erfunden.", "Ja, die sind echt.", "Ich weiß es nicht."], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Welche Form ist das?", kind: "grid", slide: 10, until_slide: 10, reveal_slide: 11,
+        rows: [
+          "A: Die KI nennt ein Buch über den Hamburger Hafen mit Autor und Jahr, das es nicht gibt.",
+          "B: In der Zusammenfassung eines Artikels steht ein Zitat, das im Artikel nicht vorkommt.",
+          "C: Erst ist der Eiffelturm 330 Meter hoch, drei Nachrichten später 300 Meter.",
+          "D: „Nutze nur mein Arbeitsblatt.“ Die KI antwortet mit Infos, die dem Blatt widersprechen.",
+        ],
+        options: ["Core", "Contextual", "Consistency"], solution: [0, 1, 2, 1], private: false, homework: false,
+      },
+      {
+        title: "Catch the AI: Eure Fänge", kind: "wall", slide: 13, until_slide: 14, reveal_slide: 15,
+        rows: ["Core (1 Punkt)", "Contextual (2 Punkte)", "Consistency (3 Punkte)"],
+        options: [], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Writing: Harmlos oder gefährlich?", kind: "text", slide: 18, until_slide: 18, reveal_slide: null,
+        rows: ["Wann ist eine Halluzination harmlos? Nenn ein Beispiel.", "Wann wird sie gefährlich? Nenn ein Beispiel."],
+        options: [], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Wochenauftrag: Erwischt!", kind: "text", slide: 20, until_slide: null, reveal_slide: null,
+        rows: ["Was hast du die KI gefragt?", "Was hat sie erfunden?", "Wie hast du es gemerkt?"],
+        options: [], solution: null, private: true, homework: true,
+      },
+    ],
+  },
+  // Foliennummern passen zum Foliensatz "AG KI · Session 3 · Jg. 9/10: Dein KI-Projekt" mit 14 Folien (Stand 02.12.2026).
+  // Der Bauplan selbst läuft auf dem gedruckten Arbeitsblatt (Teil A bis F), die Plattform sammelt nur News, Recherche und Pitches.
+  "ki-projekt-bauplan": {
+    label: "Sitzung 3 (Jg. 9/10): Dein KI-Projekt. Bauplan auf dem Arbeitsblatt, Recherche, Vorstellung",
+    items: [
+      {
+        title: "News: Anthropic tritt auf die Bremse", kind: "grid", slide: 3, until_slide: 3, reveal_slide: null,
+        rows: ["Anthropic verschiebt das Training seines nächsten Modells. Warum, glaubst du?"],
+        options: ["echte Sorge um Sicherheit", "geschickte Werbung", "beides", "weiß nicht"], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Unsere Strom-Funde", kind: "wall", slide: 6, until_slide: 7, reveal_slide: 7,
+        rows: ["Wert mit Einheit und Quelle (wer, wo, wann?)"],
+        options: [], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Pitch-Wand", kind: "wall", slide: 10, until_slide: 10, reveal_slide: null,
+        rows: ["[Name] hilft [wem], [was zu schaffen], indem [wie]."],
+        options: [], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Wochenauftrag: Der erste Nutzertest", kind: "text", slide: 13, until_slide: null, reveal_slide: null,
+        rows: ["Wem hast du deinen Bauplan gezeigt?", "Würde die Person ihn benutzen? Warum oder warum nicht?", "Was fehlt noch?"],
         options: [], solution: null, private: true, homework: true,
       },
     ],
