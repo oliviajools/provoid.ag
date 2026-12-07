@@ -750,3 +750,9 @@ details.card > summary { padding: 14px 22px; cursor: pointer; color: var(--text)
   .grid-3 { grid-template-columns: 1fr; }
   .kandidaten { grid-template-columns: 1fr; }
 }
+
+/* Videos aus dem Foliensatz (TikTok, YouTube) */
+.presenter-video { position: absolute; inset: 0; z-index: 5; background: rgba(7, 6, 30, .94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; }
+.presenter-video iframe { border: 0; background: #000; }
+.presenter-video iframe.tall { height: 86vh; aspect-ratio: 9 / 16; max-width: 92vw; }
+.presenter-video iframe.wide { width: min(90vw, 150vh); aspect-ratio: 16 / 9; }

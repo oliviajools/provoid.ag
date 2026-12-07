@@ -9,6 +9,7 @@ const MAX_DECK = 4 * 1024 * 1024; // Vercel nimmt höchstens 4,5 MB pro Anfrage 
 /**
  * Kleines Skript, das in den Foliensatz eingesetzt wird. Es meldet der Präsentation die
  * aktuelle Folie, springt auf Wunsch zu einer Folie und reicht einige Tasten nach außen weiter.
+ * Ein Klick auf ein Element mit data-video (TikTok- oder YouTube-Link) öffnet das Video in der Präsentation.
  * Der Foliensatz läuft in einem abgeschotteten iframe ohne Zugriff auf Cookies oder die Plattform.
  */
 const BRIDGE = `<script>(function(){
@@ -33,7 +34,13 @@ const BRIDGE = `<script>(function(){
   window.addEventListener('keydown', function(e){
     if(e.metaKey||e.ctrlKey||e.altKey) return;
     var k=e.key;
+    if(k==='Escape'){ parent.postMessage({type:'provoid-key', key:'escape'}, '*'); return; }
     if(k==='e'||k==='E'||k==='f'||k==='F'||k==='q'||k==='Q'){ e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({type:'provoid-key', key:k.toLowerCase()}, '*'); }
+  }, true);
+  window.addEventListener('click', function(e){
+    var el=e.target&&e.target.closest?e.target.closest('[data-video]'):null; if(!el) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    parent.postMessage({type:'provoid-video', url:el.getAttribute('data-video')}, '*');
   }, true);
   setInterval(tick, 250);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', tick); else tick();

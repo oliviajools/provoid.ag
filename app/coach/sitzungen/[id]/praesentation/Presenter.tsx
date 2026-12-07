@@ -17,6 +17,7 @@ export function Presenter({ sessionId, number, title, published }: { sessionId: 
   const [bar, setBar] = useState(true);
   const [stopped, setStopped] = useState(false);
   const [syncError, setSyncError] = useState<string | null>(null);
+  const [video, setVideo] = useState<string | null>(null);
   const idle = useRef<number | undefined>(undefined);
 
   // Foliensatz laden
@@ -38,6 +39,7 @@ export function Presenter({ sessionId, number, title, published }: { sessionId: 
   const onKey = useCallback((k: string) => {
     if (k === "e") setShowResults((v) => !v);
     if (k === "f") toggleFullscreen();
+    if (k === "escape") setVideo(null);
   }, [toggleFullscreen]);
 
   // Nachrichten aus dem Foliensatz
@@ -49,15 +51,20 @@ export function Presenter({ sessionId, number, title, published }: { sessionId: 
         setTotal(Number(e.data.total) || 0);
       }
       if (e.data.type === "provoid-key") onKey(String(e.data.key));
+      if (e.data.type === "provoid-video") setVideo(embedUrl(String(e.data.url ?? "")));
     }
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
   }, [onKey]);
 
+  // Video schließen, sobald die Folie wechselt
+  useEffect(() => { setVideo(null); }, [slide]);
+
   // Tasten, wenn die Steuerleiste den Fokus hat
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "Escape" && video) { e.preventDefault(); setVideo(null); focusDeck(); return; }
       if (e.key === "e" || e.key === "E") { e.preventDefault(); onKey("e"); }
       if (e.key === "f" || e.key === "F") { e.preventDefault(); onKey("f"); }
       if (["ArrowRight", "ArrowLeft", "PageDown", "PageUp", " "].includes(e.key) && slide !== null) {
@@ -69,7 +76,7 @@ export function Presenter({ sessionId, number, title, published }: { sessionId: 
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onKey, slide, total]);
+  }, [onKey, slide, total, video]);
 
   // Aktuelle Folie an die Plattform melden (mit Wiederholung, falls die Verbindung hakt)
   useEffect(() => {
@@ -148,6 +155,21 @@ export function Presenter({ sessionId, number, title, published }: { sessionId: 
         />
       )}
 
+      {video && (
+        <div className="presenter-video" onClick={() => { setVideo(null); focusDeck(); }}>
+          <iframe
+            className={video.includes("tiktok.com") ? "tall" : "wide"}
+            src={video}
+            title="Video"
+            allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            onClick={(e) => e.stopPropagation()}
+          />
+          <button type="button" className="btn ghost small" onClick={() => { setVideo(null); focusDeck(); }}>Video schließen (Esc)</button>
+        </div>
+      )}
+
       {problem && <div className="presenter-problem" role="alert">{problem}</div>}
 
       {active && !stopped && (
@@ -182,4 +204,24 @@ export function Presenter({ sessionId, number, title, published }: { sessionId: 
       </div>
     </div>
   );
+}
+
+/**
+ * Erlaubte Videos aus dem Foliensatz: TikTok und YouTube. Der Foliensatz schickt nur einen Link,
+ * die Präsentation baut daraus selbst die Einbettung, damit nichts anderes geladen werden kann.
+ */
+function embedUrl(url: string): string | null {
+  let u: URL;
+  try { u = new URL(url); } catch { return null; }
+  if (u.protocol !== "https:") return null;
+  const host = u.hostname.replace(/^www\./, "").replace(/^m\./, "");
+  if (host === "tiktok.com") {
+    const id = /\/(?:video|player\/v1)\/(\d{8,25})/.exec(u.pathname)?.[1];
+    return id ? `https://www.tiktok.com/player/v1/${id}?autoplay=1&rel=0&music_info=0&description=0` : null;
+  }
+  let yt: string | undefined;
+  if (host === "youtu.be") yt = u.pathname.slice(1);
+  else if (host === "youtube.com" || host === "youtube-nocookie.com") yt = u.searchParams.get("v") ?? /\/(?:embed|shorts)\/([^/?]+)/.exec(u.pathname)?.[1];
+  if (yt && /^[\w-]{6,20}$/.test(yt)) return `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&cc_load_policy=1&hl=de`;
+  return null;
 }

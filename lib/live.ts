@@ -513,6 +513,48 @@ export const TEMPLATES: Record<string, { label: string; items: Template[] }> = {
       },
     ],
   },
+  // Foliennummern passen zum Foliensatz "KI-AG · Session 5: Wenn die KI erfindet" mit 17 Folien (Stand 07.12.2026, Jg. 11/12).
+  "halluzinationen-1112": {
+    label: "Sitzung 5 (Jg. 11/12): Wenn die KI erfindet. Halluzinationen und Gedächtnis",
+    items: [
+      {
+        title: "Einstieg: Was antwortet ChatGPT?", kind: "grid", slide: 5, until_slide: 5, reveal_slide: 6,
+        rows: ["Der Anwalt fragt ChatGPT: „Gibt es diese Urteile wirklich?“ Was antwortet ChatGPT?"],
+        options: ["Ja, die gibt es.", "Nein, die sind erfunden.", "Ich weiß es nicht."], solution: [0], private: false, homework: false,
+      },
+      {
+        title: "Sketch, Deepfake oder Halluzination?", kind: "grid", slide: 8, until_slide: 8, reveal_slide: 9,
+        rows: [
+          "1: Philipp: „Ich bin null socially awkward.“ Und ist dabei maximal awkward.",
+          "2: Ein Video zeigt Philipp, wie er für eine Krypto-App wirbt. Er hat es nie aufgenommen.",
+          "3: ChatGPT nennt dir drei Philipp-Videos mit Titel und Datum, die es nie gab.",
+          "4: Der Finanzchef im Videocall bei Arup.",
+          "5: Die sechs Urteile des Anwalts.",
+        ],
+        options: ["Sketch", "Deepfake", "Halluzination"], solution: [0, 1, 2, 1, 2], private: false, homework: false,
+      },
+      {
+        title: "Video: Warum halluzinieren Sprachmodelle?", kind: "text", slide: 10, until_slide: 10, reveal_slide: null,
+        rows: ["Welche Arten von Halluzinationen nennt er?", "Warum passieren sie?", "Was kannst du selbst dagegen tun?"],
+        options: [], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Multiple-Choice: Du weißt es nicht", kind: "grid", slide: 11, until_slide: 11, reveal_slide: null,
+        rows: ["Im Test zählt eine falsche Antwort genauso wie keine. Du weißt es nicht. Was machst du?"],
+        options: ["raten", "leer lassen"], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Welches Werkzeug probierst du aus?", kind: "cloud", slide: 13, until_slide: 13, reveal_slide: null,
+        rows: ["Welches Werkzeug gegen Halluzinationen probierst du diese Woche aus?"],
+        options: [], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Wochenauftrag: Dreimal abfragen", kind: "text", slide: 15, until_slide: null, reveal_slide: null,
+        rows: ["Zu welchem Thema hat dich dein Denkpartner abgefragt, und an welchen Tagen?", "Was ist hängen geblieben?", "Hat er halluziniert? Hast du es gemerkt?"],
+        options: [], solution: null, private: true, homework: true,
+      },
+    ],
+  },
   // Foliennummern passen zum Foliensatz "AG KI · Session 3 · Jg. 9/10: Dein KI-Projekt" mit 14 Folien (Stand 02.12.2026).
   // Der Bauplan selbst läuft auf dem gedruckten Arbeitsblatt (Teil A bis F), die Plattform sammelt nur News, Recherche und Pitches.
   "ki-projekt-bauplan": {
