@@ -513,6 +513,27 @@ export const TEMPLATES: Record<string, { label: string; items: Template[] }> = {
       },
     ],
   },
+  // Foliennummern passen zum Foliensatz "KI-AG: Welche Form ist das?" mit 7 Folien (Stand 09.12.2026, Kurzsession vor dem Investment-Tool).
+  "halluzinationsformen-kurz": {
+    label: "Kurzsession (09.12.): Halluzinationsformen und IBM-Video",
+    items: [
+      {
+        title: "Core, Contextual oder Consistency?", kind: "grid", slide: 3, until_slide: 3, reveal_slide: 4,
+        rows: [
+          "A: Die KI nennt ein Buch über den Hamburger Hafen mit Autor und Jahr, das es nicht gibt.",
+          "B: In der Zusammenfassung eines Artikels steht ein Zitat, das im Artikel nicht vorkommt.",
+          "C: Erst ist der Eiffelturm 330 Meter hoch, drei Nachrichten später 300 Meter.",
+          "D: „Nutze nur mein Arbeitsblatt.“ Die KI antwortet mit Infos, die dem Blatt widersprechen.",
+        ],
+        options: ["Core", "Contextual", "Consistency"], solution: [0, 1, 2, 1], private: false, homework: false,
+      },
+      {
+        title: "Video: Warum halluzinieren Sprachmodelle?", kind: "text", slide: 5, until_slide: 5, reveal_slide: null,
+        rows: ["Welche Formen nennt er? Passen sie zu unseren drei?", "Warum passieren Halluzinationen?", "Was kannst du dagegen tun?"],
+        options: [], solution: null, private: false, homework: false,
+      },
+    ],
+  },
   // Foliennummern passen zum Foliensatz "KI-AG · Session 5: Wenn die KI erfindet" mit 17 Folien (Stand 07.12.2026, Jg. 11/12).
   "halluzinationen-1112": {
     label: "Sitzung 5 (Jg. 11/12): Wenn die KI erfindet. Halluzinationen und Gedächtnis",
