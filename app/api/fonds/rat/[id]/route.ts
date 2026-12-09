@@ -1,5 +1,6 @@
 import { after } from "next/server";
 import { sql } from "@/lib/db";
+import { ratTabellen } from "@/lib/invest/rat-schema";
 import { getUser } from "@/lib/auth";
 import { json } from "@/lib/live-api";
 import { fondsZugang } from "@/lib/invest/fonds";
@@ -10,6 +11,7 @@ export const maxDuration = 300;
 
 /** Stand eines Rat-Laufs. Hängt eine Stufe, wird sie neu angestoßen; nach 25 Minuten gilt der Lauf als abgebrochen. */
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  await ratTabellen();
   const user = await getUser();
   if (!user) return json({ error: "Bitte einloggen." }, 401);
   if (!(await fondsZugang(user)).ok) return json({ error: "Nicht freigeschaltet." }, 403);

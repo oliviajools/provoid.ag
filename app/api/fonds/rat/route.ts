@@ -1,5 +1,6 @@
 import { after } from "next/server";
 import { sql } from "@/lib/db";
+import { ratTabellen } from "@/lib/invest/rat-schema";
 import { getUser } from "@/lib/auth";
 import { json } from "@/lib/live-api";
 import { fondsZugang } from "@/lib/invest/fonds";
@@ -10,6 +11,7 @@ export const maxDuration = 300;
 
 /** Startet den Agenten-Rat. Die Stufen laufen danach im Hintergrund, die Seite fragt den Stand ab. */
 export async function POST(req: Request) {
+  await ratTabellen();
   const origin = req.headers.get("origin");
   const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? new URL(req.url).host;
   if (origin) {

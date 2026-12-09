@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { sql } from "@/lib/db";
+import { ratTabellen } from "@/lib/invest/rat-schema";
 import { Topbar } from "@/components/Topbar";
 import { fmtZahl, requireFonds } from "@/lib/invest/fonds";
 import type { Marktdaten, MonteCarlo } from "@/lib/invest/marktdaten";
@@ -76,6 +77,7 @@ function Punkte({ n }: { n: number }) {
 }
 
 export default async function Rat({ searchParams }: { searchParams: Promise<{ run?: string; ok?: string; err?: string }> }) {
+  await ratTabellen();
   const { user } = await requireFonds();
   const sp = await searchParams;
   const kand = await kandidaten();

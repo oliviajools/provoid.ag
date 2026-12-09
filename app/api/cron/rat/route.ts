@@ -1,5 +1,6 @@
 import { after, NextResponse } from "next/server";
 import { sql } from "@/lib/db";
+import { ratTabellen } from "@/lib/invest/rat-schema";
 import { anstossen, kandidaten, laufAnlegen, MAX_WERTE } from "@/lib/invest/rat";
 import { AGENT_IDS } from "@/lib/invest/rat-agenten";
 
@@ -9,6 +10,7 @@ export const maxDuration = 300;
 // Wird von Vercel Cron einmal pro Woche aufgerufen (siehe vercel.json): der Rat tagt vor dem Team-Treffen
 // über das ganze Depot und die Merkliste, mit allen Agenten.
 export async function GET(req: Request) {
+  await ratTabellen();
   const secret = process.env.CRON_SECRET;
   if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) {
     return NextResponse.json({ error: "nicht erlaubt" }, { status: 401 });
