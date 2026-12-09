@@ -16,7 +16,10 @@ const nextConfig: NextConfig = {
   },
   // Präsentation Investment-AG (statische Datei in public/investment)
   async rewrites() {
-    return [{ source: "/investment", destination: "/investment/index.html" }];
+    return [
+      { source: "/investment", destination: "/investment/index.html" },
+      { source: "/fonds-einfuehrung", destination: "/fonds-einfuehrung/index.html" },
+    ];
   },
 };
 
