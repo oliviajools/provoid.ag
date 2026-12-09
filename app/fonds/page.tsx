@@ -8,6 +8,8 @@ import {
 import { wikifolioStatus } from "@/lib/invest/wikifolio";
 import { kursSetzen, wikifolioAbgleichen } from "./actions";
 import { FondsKopf, Kreislauf, Meldung } from "./ui";
+import { PushSchalter } from "./PushSchalter";
+import { letzteAlarme, vapidPublic } from "@/lib/push";
 
 export const metadata: Metadata = { title: "AG-Fonds" };
 export const dynamic = "force-dynamic";
@@ -15,7 +17,7 @@ export const dynamic = "force-dynamic";
 export default async function Fonds({ searchParams }: { searchParams: Promise<{ ok?: string; err?: string }> }) {
   const { user } = await requireFonds();
   const msg = await searchParams;
-  const [s, trades, kurse] = await Promise.all([ladeSettings(), ladeTrades(), ladeKurse()]);
+  const [s, trades, kurse, alarme] = await Promise.all([ladeSettings(), ladeTrades(), ladeKurse(), letzteAlarme(5).catch(() => [])]);
   const d = berechneDepot(trades, kurse, s.start_capital);
   const checks = pruefeStatut(d, s);
   const wf = wikifolioStatus(s.wikifolio_symbol);
@@ -120,6 +122,29 @@ export default async function Fonds({ searchParams }: { searchParams: Promise<{ 
                     <Link href={`/fonds/agent?run=${lauf.id}`} className="btn ghost small" style={{ alignSelf: "flex-start" }}>Memo lesen</Link>
                   </>
                 ) : <p className="faint" style={{ marginTop: 8 }}>Der Agent ist noch nicht gelaufen.</p>}
+              </div>
+            </section>
+          </div>
+
+          <div className="two-col">
+            <section className="card" aria-labelledby="push">
+              <header><h3 id="push">Benachrichtigungen</h3></header>
+              <div className="body"><PushSchalter publicKey={vapidPublic()} /></div>
+            </section>
+            <section className="card" aria-labelledby="meldungen">
+              <header><h3 id="meldungen">Letzte Meldungen</h3></header>
+              <div className="body">
+                {alarme.length === 0 ? <p className="faint">Noch keine Meldungen. Sie kommen, wenn der Agenten-Rat oder der Research-Agent etwas Auffälliges findet.</p> : (
+                  <ul className="plain-list" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                    {alarme.map((m) => (
+                      <li key={m.id}>
+                        <Link href={m.url}><b>{m.titel}</b></Link>
+                        <p>{m.text}</p>
+                        <p className="faint">{m.wann}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </section>
           </div>

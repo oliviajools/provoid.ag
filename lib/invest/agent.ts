@@ -1,6 +1,8 @@
 import "server-only";
 import { z } from "zod";
 import { sql } from "@/lib/db";
+import { kiFehlerText } from "./ki-fehler";
+import { fondsAlarm } from "@/lib/push";
 import { berechneDepot, fmtEuro, fmtStueck, fmtZahl, ladeKurse, ladeSettings, ladeTrades, wertKey } from "./fonds";
 
 export type Modus = "depot" | "suche" | "aktie";
@@ -171,7 +173,7 @@ export async function fuehreAus(runId: string, e: Eingabe) {
       if (!res.ok) {
         const t = await res.text();
         console.error("AG-Fonds: KI-Dienst", res.status, t.slice(0, 400));
-        return fehler(res.status === 0 ? "Keine Verbindung zum KI-Dienst." : `Der KI-Dienst hat abgelehnt (Status ${res.status}).`);
+        return fehler(res.status === 0 ? "Keine Verbindung zum KI-Dienst." : kiFehlerText(res.status, t));
       }
       const data = await (res as Response).json() as { content: Block[]; stop_reason: string; usage?: { server_tool_use?: { web_search_requests?: number } } };
       blocks.push(...data.content);
@@ -216,8 +218,31 @@ export async function fuehreAus(runId: string, e: Eingabe) {
         error = ${parsed ? "" : "Das Memo ist da, aber die strukturierte Auswertung fehlt. Die Tabellen bleiben deshalb leer."},
         finished_at = now()
       where id = ${runId}`;
+    if (parsed) await agentMelden(runId, e, parsed).catch((err) => console.error("AG-Fonds: Meldung", err));
   } catch (err) {
     console.error("AG-Fonds: Lauf", err);
     await fehler("Der Lauf ist abgebrochen. Versucht es noch einmal.");
+  }
+}
+
+/** Push-Meldung nach einem Research-Lauf: Kaufkandidaten oder Verkaufssignale im Depot */
+async function agentMelden(runId: string, e: Eingabe, r: Ergebnis) {
+  const url = `/fonds/agent?run=${runId}`;
+  const liste = (n: string[]) => n.slice(0, 3).join(", ") + (n.length > 3 ? ` und ${n.length - 3} weitere` : "");
+  if (e.mode === "depot") {
+    const verkauf = r.positionen.filter((p) => p.signal === "verkauf_pruefen").map((p) => p.name);
+    if (verkauf.length) {
+      await fondsAlarm({ titel: "Depot-Check: Verkauf prüfen", text: `${liste(verkauf)}. Memo lesen und im Team besprechen.`, url, quelle: "agent" });
+    } else {
+      await fondsAlarm({ titel: "Der Depot-Check ist fertig", text: r.zusammenfassung.slice(0, 160) || "Keine Verkaufssignale. Memo lesen.", url, quelle: "agent" });
+    }
+    return;
+  }
+  const kauf = r.kandidaten.filter((k) => k.einschaetzung === "kaufkandidat").map((k) => k.name);
+  if (kauf.length) {
+    await fondsAlarm({
+      titel: kauf.length === 1 ? "Research: ein Kaufkandidat" : `Research: ${kauf.length} Kaufkandidaten`,
+      text: `${liste(kauf)}. Memo lesen und Zahlen gegenprüfen.`, url, quelle: "agent",
+    });
   }
 }

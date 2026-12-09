@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   title: { default: "KI-AG · PROVOID", template: "%s · KI-AG PROVOID" },
   description: "Die Plattform der KI-AG von PROVOID: eigene Ziele finden, KI-News, Projekte bauen.",
   robots: { index: false, follow: false },
+  // Als App auf dem Home-Bildschirm (nötig für Push-Benachrichtigungen auf dem iPhone)
+  appleWebApp: { capable: true, title: "KI-AG", statusBarStyle: "black-translucent" },
 };
 export const viewport: Viewport = { themeColor: "#0B0A2E" };
 

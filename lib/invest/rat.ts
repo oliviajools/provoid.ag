@@ -1,9 +1,11 @@
 import "server-only";
 import { z } from "zod";
 import { sql } from "@/lib/db";
+import { kiFehlerText, websucheGesperrt } from "./ki-fehler";
 import { berechneDepot, fmtZahl, ladeKurse, ladeSettings, ladeTrades, wertKey } from "./fonds";
 import { aktualisiereVerlauf, sammleMarktdaten, type Marktdaten, type Wert, type WertDaten } from "./marktdaten";
-import { AGENTEN, AGENT_IDS, RICHTER, agentDef, schwelle, type AgentId } from "./rat-agenten";
+import { AGENTEN, AGENT_IDS, EMPFEHLUNG, RICHTER, agentDef, schwelle, type AgentId, type Empfehlung } from "./rat-agenten";
+import { fondsAlarm } from "@/lib/push";
 
 /**
  * Agenten-Rat des AG-Fonds. Ablauf in fünf Stufen, jede in einem eigenen Serveraufruf (Vercel-Zeitlimit):
@@ -87,7 +89,13 @@ async function frage(opts: { system: string; user: string; maxTokens?: number; s
         }] } : {}),
       }),
     });
-    if (!res.ok) throw new Error(`Der KI-Dienst hat abgelehnt (Status ${res.status}).`);
+    if (!res.ok) {
+      const body = await res.text();
+      console.error("Agenten-Rat: KI-Dienst", res.status, body.slice(0, 500));
+      // Websuche im Konto nicht erlaubt: einmal ohne Suche weitermachen statt abzubrechen
+      if (opts.suchen && runde === 0 && websucheGesperrt(res.status, body)) return frage({ ...opts, suchen: 0 });
+      throw new Error(kiFehlerText(res.status, body));
+    }
     const data = await res.json() as { content: Block[]; stop_reason: string; usage?: { server_tool_use?: { web_search_requests?: number } } };
     blocks.push(...data.content);
     searches += data.usage?.server_tool_use?.web_search_requests ?? 0;
@@ -488,6 +496,43 @@ ${await gedaechtnis(RICHTER.id)}`;
     update invest_rat_runs set urteil = ${sql.json({ ...urteil, memo })}, stufe = 'fertig', status = 'fertig',
       updated_at = now(), finished_at = now(), lock_until = null
     where id = ${l.id}`;
+  await ratMelden(l, urteil).catch((e) => console.error("Agenten-Rat: Meldung", e));
+}
+
+// Push-Meldung nach dem Rat: neue oder geänderte Empfehlungen und große Kurssprünge seit dem letzten Rat
+const WICHTIG = new Set<string>(["kaufen", "nachkaufen", "reduzieren", "verkaufen", "meiden"]);
+const KURS_SCHWELLE = 8; // Prozent
+
+async function ratMelden(l: Lauf, urteil: z.infer<typeof urteilSchema>) {
+  const [vor] = await sql<{ urteil: { werte?: { key: string; empfehlung: string }[] } | null; daten: Marktdaten | null }[]>`
+    select urteil, daten from invest_rat_runs
+    where status = 'fertig' and id <> ${l.id} order by finished_at desc nulls last limit 1`;
+  const [{ ausloeser }] = await sql<{ ausloeser: string }[]>`select ausloeser from invest_rat_runs where id = ${l.id}`;
+  const name = (e: string) => EMPFEHLUNG[e as Empfehlung] ?? e;
+  const punkte: string[] = [];
+  for (const w of l.werte) {
+    const teile: string[] = [];
+    const u = urteil.werte.find((x) => x.key === w.key);
+    const alt = vor?.urteil?.werte?.find((x) => x.key === w.key)?.empfehlung;
+    if (u && alt && alt !== u.empfehlung) teile.push(`Richter jetzt „${name(u.empfehlung)}“ (vorher ${name(alt)})`);
+    else if (u && !alt && WICHTIG.has(u.empfehlung)) teile.push(`Richter empfiehlt „${name(u.empfehlung)}“`);
+    const k = l.daten.werte?.[w.key]?.kennzahlen, kAlt = vor?.daten?.werte?.[w.key]?.kennzahlen;
+    if (k?.kurs && kAlt?.kurs && k.symbol === kAlt.symbol) {
+      const d = (k.kurs / kAlt.kurs - 1) * 100;
+      if (Math.abs(d) >= KURS_SCHWELLE) teile.push(`Kurs ${d > 0 ? "+" : "−"}${Math.abs(d).toFixed(0)} % seit dem letzten Rat`);
+    }
+    if (teile.length) punkte.push(`${w.name}: ${teile.join(", ")}`);
+  }
+  const url = `/fonds/rat?run=${l.id}`;
+  if (punkte.length) {
+    const rest = punkte.length > 3 ? ` · und ${punkte.length - 3} weitere` : "";
+    await fondsAlarm({
+      titel: `Agenten-Rat: ${punkte.length === 1 ? "eine Aktie" : `${punkte.length} Aktien`} auffällig`,
+      text: punkte.slice(0, 3).join(" · ") + rest, url, quelle: "rat",
+    });
+  } else if (ausloeser === "woche") {
+    await fondsAlarm({ titel: "Der Wochen-Rat ist fertig", text: "Nichts Auffälliges: keine neue Empfehlung und keine großen Kurssprünge.", url, quelle: "rat" });
+  }
 }
 
 const STUFE_FN: Record<string, (l: Lauf) => Promise<void>> = {

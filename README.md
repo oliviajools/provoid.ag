@@ -167,3 +167,11 @@ Unter `/fonds/rat` tagt der Agenten-Rat, den die Investment-AG entworfen hat. Ei
 5. **Richter:** wägt ab und schreibt pro Wert eine Empfehlung. Alle Aussagen werden mit Startkurs und Fälligkeit gespeichert (`invest_claims`).
 
 Einrichten: `db/rat.sql` (steht auch am Ende von `schema.sql`) mit `npm run db:migrate` einspielen und in Vercel `ALPHAVANTAGE_API_KEY`, `CRON_SECRET` und `APP_ORIGIN` setzen (siehe `.env.example`). Der Rat läuft per Knopf (Standard: 3 Läufe pro AG und Woche) und automatisch jeden Montag um 6 Uhr (`vercel.json`, `/api/cron/rat`). Falsche Kurssymbole lassen sich auf der Seite korrigieren (deutsche Börse: `SAP.DEX`).
+
+## AG-Fonds: Push-Benachrichtigungen
+
+Wer den AG-Fonds sehen darf, kann im Depot unter „Benachrichtigungen“ Push-Meldungen fürs eigene Gerät einschalten. Gespeichert wird nur der Push-Endpunkt des Geräts (`push_subscriptions`), keine E-Mail-Adresse oder Telefonnummer.
+
+- **Wann gemeldet wird:** nach dem Agenten-Rat bei geänderter oder neuer Kauf-/Verkaufsempfehlung des Richters oder bei einem Kurssprung ab 8 % seit dem letzten Rat (der Wochen-Rat meldet sich immer); nach dem Research-Agent bei Kaufkandidaten und nach jedem Depot-Check. Alle Meldungen stehen zusätzlich im Depot unter „Letzte Meldungen“ (`invest_alarme`).
+- **iPhone:** nur, wenn die Plattform zum Home-Bildschirm hinzugefügt wurde (iOS 16.4 oder neuer).
+- **Einrichten:** `npx web-push generate-vapid-keys` ausführen und in Vercel `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` und `VAPID_SUBJECT` setzen. Die Tabellen legt die App beim ersten Aufruf selbst an.
