@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 const TABS = [
   { href: "/fonds", label: "Depot" },
   { href: "/fonds/agent", label: "Research-Agent" },
+  { href: "/fonds/rat", label: "Agenten-Rat" },
   { href: "/fonds/handel", label: "Tickets und Trades" },
   { href: "/fonds/statut", label: "Statut und Merkliste" },
 ];

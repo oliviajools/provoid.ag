@@ -756,3 +756,59 @@ details.card > summary { padding: 14px 22px; cursor: pointer; color: var(--text)
 .presenter-video iframe { border: 0; background: #000; }
 .presenter-video iframe.tall { height: 86vh; aspect-ratio: 9 / 16; max-width: 92vw; }
 .presenter-video iframe.wide { width: min(90vw, 150vh); aspect-ratio: 16 / 9; }
+
+/* ---------- AG-Fonds: Agenten-Rat ---------- */
+.rat-wahl { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.rat-wahl legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.rat-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.rat-chips .pick { cursor: pointer; }
+.rat-agenten { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.rat-agent { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+.rat-agent.on { border-color: var(--accent); }
+.rat-agent.fix { cursor: default; opacity: .85; }
+.rat-agent input { margin-top: 4px; accent-color: var(--accent); }
+.rat-agent span { display: flex; flex-direction: column; gap: 2px; }
+.rat-agent small { color: var(--faint); font-size: 13px; line-height: 1.35; }
+.rat-stufen { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rat-stufen li { color: var(--faint); padding-left: 26px; position: relative; display: flex; align-items: center; gap: 8px; }
+.rat-stufen li::before { content: ""; position: absolute; left: 4px; width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--line); }
+.rat-stufen li.fertig { color: var(--muted); }
+.rat-stufen li.fertig::before { background: var(--accent); border-color: var(--accent); }
+.rat-stufen li.jetzt { color: var(--text); font-weight: 600; }
+.rat-stufen li.jetzt::before { display: none; }
+.spinner.klein { width: 14px; height: 14px; border-width: 2px; position: absolute; left: 2px; }
+.rat-werte { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 18px; }
+.rat-wert header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.rat-wert.kaufen, .rat-wert.nachkaufen { border-color: var(--ok); }
+.rat-wert.verkaufen, .rat-wert.reduzieren { border-color: var(--danger); }
+.rat-urteil { display: flex; flex-direction: column; gap: 8px; }
+.rat-procontra { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rat-procontra p { margin: 0; font-size: 14.5px; }
+.rat-zahlen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.rat-zahlen span { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--faint); text-transform: uppercase; letter-spacing: .05em; }
+.rat-zahlen b { font-size: 16px; color: var(--text); text-transform: none; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.rat-zahlen small { text-transform: none; letter-spacing: 0; font-size: 12px; }
+.rat-verlauf { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.rat-verlauf svg { width: 100%; height: 70px; display: block; }
+.rat-verlauf figcaption { font-size: 12px; }
+.rat-spanne { display: flex; flex-direction: column; gap: 8px; }
+.rat-spanne .zeile { display: grid; grid-template-columns: 80px 1fr; gap: 4px 12px; align-items: center; }
+.rat-spanne .zahlen { grid-column: 2; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rat-spanne .bahn { position: relative; height: 16px; background: var(--surface-2); }
+.rat-spanne .bahn i { position: absolute; top: 0; bottom: 0; display: block; }
+.rat-spanne .weit { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.rat-spanne .mitte { background: color-mix(in srgb, var(--accent) 70%, transparent); }
+.rat-spanne .median { width: 2px; background: var(--text); }
+.rat-spanne .null { width: 0; border-left: 1px dashed var(--faint); }
+.rat-spanne p { font-size: 12px; margin: 0; }
+.rat-punkte { display: inline-flex; gap: 3px; vertical-align: middle; }
+.rat-punkte i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--faint); display: inline-block; }
+.rat-punkte i.an { background: var(--accent); border-color: var(--accent); }
+.rat-debatte summary { cursor: pointer; color: var(--accent); font-size: 14.5px; }
+.rat-debatte[open] summary { margin-bottom: 10px; }
+.rat-debatte table.mini td { vertical-align: top; }
+@media (max-width: 720px) {
+  .rat-werte { grid-template-columns: 1fr; }
+  .rat-zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rat-procontra { grid-template-columns: 1fr; }
+}

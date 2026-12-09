@@ -155,3 +155,15 @@ Kompass-Befragung → KI-Radar → Quellen einreichen → Projekte → Skill-Bau
 - **Coach:** `/coach/denkpartner`. Baukasten pro AG ein- und ausschalten, Wochenlimit setzen (Standard 60), alle Anweisungen der AG ansehen und selbst testen.
 - **Datenbank:** `db/denkpartner.sql` einmal ausführen (steht auch am Ende von `schema.sql`).
 - **Umgebungsvariablen:** nutzt `ANTHROPIC_API_KEY` wie das Radar. Optional `DENKPARTNER_MODEL`, sonst `ANTHROPIC_MODEL`.
+
+## AG-Fonds: Agenten-Rat
+
+Unter `/fonds/rat` tagt der Agenten-Rat, den die Investment-AG entworfen hat. Ein Lauf hat fünf Stufen, jede in einem eigenen Serveraufruf:
+
+1. **Daten:** Kursverläufe (Wochenschlusskurse) von Alpha Vantage, daraus Kennzahlen (Renditen, Schwankung, Trend, RSI) und eine Monte-Carlo-Simulation (4.000 Verläufe aus echten Wochenrenditen der letzten drei Jahre). Dazu Öl und Kupfer. Fällige Aussagen früherer Läufe werden hier mit dem echten Kurs ausgewertet.
+2. **Zusammenfasser:** liest mit Websuche News und Firmen-Ankündigungen, sortiert Werbung aus, markiert Auffälliges.
+3. **Runde 1:** bis zu acht Agenten (Bull, Bear, Risiko, Chartanalyse, Kurzfrist, Langfrist, Vorsichtig, Mutig) argumentieren pro Wert. Jeder sieht sein Gedächtnis: frühere Aussagen mit Ergebnis und seine Lektionen.
+4. **Runde 2:** die Agenten antworten auf die stärksten Gegenargumente und dürfen ihre Meinung ändern.
+5. **Richter:** wägt ab und schreibt pro Wert eine Empfehlung. Alle Aussagen werden mit Startkurs und Fälligkeit gespeichert (`invest_claims`).
+
+Einrichten: `db/rat.sql` (steht auch am Ende von `schema.sql`) mit `npm run db:migrate` einspielen und in Vercel `ALPHAVANTAGE_API_KEY`, `CRON_SECRET` und `APP_ORIGIN` setzen (siehe `.env.example`). Der Rat läuft per Knopf (Standard: 3 Läufe pro AG und Woche) und automatisch jeden Montag um 6 Uhr (`vercel.json`, `/api/cron/rat`). Falsche Kurssymbole lassen sich auf der Seite korrigieren (deutsche Börse: `SAP.DEX`).
