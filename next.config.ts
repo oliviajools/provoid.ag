@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/investment", destination: "/investment/index.html" },
       { source: "/fonds-einfuehrung", destination: "/fonds-einfuehrung/index.html" },
+      { source: "/zukunft-arbeit-ich", destination: "/zukunft-arbeit-ich/index.html" },
     ];
   },
 };

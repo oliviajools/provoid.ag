@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zukunft. Arbeit. Ich.</title>
+<meta name="claude:search" content="Animierte HTML-Präsentation für einen 60-minütigen Workshop zur Berufs- und Studienorientierung über KI und die Zukunft der Arbeit. Dunkelblaue Folien mit pinkem Akzent; Kacheln erscheinen Klick für Klick, Zahlen zählen hoch, Balken wachsen. Mit Sprechernotizen und Timern für Arbeitsphasen, Bedienung per Pfeiltasten wie in Keynote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a2e;--card:#1b1a4a;--line:#2c2b62;--ink:#f4f2fb;--mute:#a9a6cf;--pink:#ec6a9c;--lav:#b9b6e6}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Outfit,system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;display:grid;place-items:center}
+.stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;container-type:inline-size;padding:5.6cqw 6.2cqw 7.4cqw;display:flex;flex-direction:column;overflow:hidden}
+</style>
+</head>
+<body>
+<style>
+.k{color:var(--pink);font-size:1.55cqw;font-weight:500;margin-bottom:1.1cqw}
+h1{font-size:7.6cqw;line-height:1.02;font-weight:500;letter-spacing:-.02em}
+h2{font-size:3.6cqw;line-height:1.1;font-weight:500;letter-spacing:-.01em}
+p,li,td,th{font-size:2cqw;line-height:1.35}
+.lead{font-size:2.3cqw;color:var(--lav);margin-top:2.4cqw;max-width:62cqw}
+.foot{position:absolute;left:6.2cqw;right:6.2cqw;bottom:3.2cqw;display:flex;justify-content:space-between;align-items:end;gap:2cqw;font-size:1.05cqw;color:var(--mute)}
+.foot b{color:var(--ink);letter-spacing:.14em;font-weight:600;font-size:1.15cqw;white-space:nowrap}
+.foot span{text-align:right}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2.4cqw;padding-top:2.4cqw}
+.row{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:1.8cqw}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.7cqw;padding:2.6cqw 2.8cqw;display:flex;flex-direction:column;justify-content:center}
+.card.hi{border-color:var(--pink)}
+.card .t{font-size:1.6cqw;color:var(--pink);margin-bottom:1cqw}
+.card .h{font-size:3.2cqw;line-height:1.15;font-weight:500}
+.card p{color:var(--lav);margin-top:1cqw;font-size:2.1cqw}
+.big{font-size:7.4cqw;font-weight:500;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.pk{color:var(--pink)}
+.mute{color:var(--mute)}
+.say{border-left:.4cqw solid var(--pink);padding-left:2cqw;font-size:2.35cqw;line-height:1.35}
+.say b{color:var(--pink);font-weight:500}
+table{width:100%;border-collapse:collapse;background:#121142;border:1px solid var(--line);border-radius:.7cqw;overflow:hidden}
+th{color:var(--pink);font-weight:500;text-align:left;padding:1.6cqw 2cqw;background:var(--card);font-size:2.1cqw}
+td{padding:1.7cqw 2cqw;border-top:1px solid var(--line);color:var(--lav);font-size:2.15cqw}
+td:not(:first-child){color:var(--ink)}
+.dot{display:inline-block;width:1.7cqw;height:1.7cqw;border-radius:50%;background:var(--pink)}
+.c{text-align:center}
+.num{font-size:16cqw;line-height:1;color:var(--pink);font-weight:300}
+/* Auto-Einblendung: Kopfzeilen */
+.a{opacity:0;transform:translateY(1.4cqw);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.on .a{opacity:1;transform:none}
+/* Klick-Schritte: Kacheln */
+.f{opacity:0;transform:translateY(2cqw) scale(.97);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.f.in{opacity:1;transform:none}
+tr.f{transform:translateX(-2cqw)}tr.f.in{transform:none}
+.bar{height:2.6cqw;background:#121142;border-radius:.35cqw;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--lav);border-radius:.35cqw;transition:width 1.2s cubic-bezier(.2,.7,.2,1) .15s}
+.bar i.p{background:var(--pink)}
+.f.in .bar i,.on .auto .bar i{width:var(--w)}
+</style>
+
+<div id="deck">
+
+<!-- 1 Titel -->
+<section class="slide" data-n="Begrüßung. Kurz vorstellen: PROVOID × deepvelop. Heute geht es darum, was KI mit Arbeit macht – und was das für eure Berufs- und Studienwahl heißt. Nicht Angst machen, sondern Werkzeuge zum Denken geben.">
+<div class="stage">
+<style>
+.orb{position:absolute;right:-8cqw;top:50%;width:52cqw;aspect-ratio:1;translate:0 -50%}
+.orb circle{fill:none}
+.spin{transform-origin:50% 50%;animation:spin 40s linear infinite}
+.spin2{transform-origin:50% 50%;animation:spin 26s linear infinite reverse}
+@keyframes spin{to{rotate:360deg}}
+</style>
+<svg class="orb a" viewBox="0 0 400 400" aria-hidden="true">
+<circle cx="200" cy="200" r="190" stroke="#2c2b62"/><circle cx="200" cy="200" r="150" stroke="#3a3970"/><circle cx="200" cy="200" r="100" stroke="#ec6a9c" opacity=".6"/>
+<g class="spin"><circle cx="200" cy="50" r="6" fill="#ec6a9c"/></g><g class="spin2"><circle cx="390" cy="200" r="3.5" fill="#b9b6e6"/></g><g class="spin2"><circle cx="200" cy="300" r="3" fill="#ec6a9c" opacity=".7"/></g>
+</svg>
+<div class="foot" style="top:5.6cqw;bottom:auto"><b>PROVOID × deepvelop</b></div>
+<div class="body" style="position:relative;padding:0">
+<div class="k a">Berufs- und Studienorientierung · Workshop · 60 Minuten</div>
+<h1 class="a" style="font-size:9cqw">Zukunft.<br>Arbeit. Ich.</h1>
+<p class="lead a" style="font-size:2.5cqw">Was KI mit Jobs, Berufen und Studium macht – und was das für dich heißt.</p>
+</div>
+</div>
+</section>
+
+<!-- 2 Ablauf -->
+<section class="slide" data-n="Ablauf zeigen. Betonen: Ich rede nur 10 Minuten, danach denkt ihr selbst. Die Zahlen aus dem Input braucht ihr gleich in der Gruppenarbeit.">
+<div class="stage">
+<style>
+.plan{display:flex;gap:1.2cqw;height:22cqw}
+.plan>div{flex:var(--m);background:var(--card);border:1px solid var(--line);border-radius:.7cqw;padding:2.2cqw;display:flex;flex-direction:column;justify-content:space-between}
+.plan>div.hi{border-color:var(--pink)}
+.plan strong{font-size:5cqw;font-weight:500;line-height:1}
+.plan span{font-size:1.9cqw;color:var(--lav);line-height:1.3}
+.plan span b{display:block;color:var(--ink);font-weight:500;font-size:2.2cqw}
+</style>
+<div class="k a">Ablauf · 60 Minuten</div>
+<h2 class="a">Kurz zuhören, lange selbst denken</h2>
+<div class="body">
+<div class="plan">
+<div class="f" style="--m:10"><strong>10′</strong><span><b>Kurz-Input</b>Was KI mit Arbeit macht</span></div>
+<div class="f hi" style="--m:20"><strong class="pk">20′</strong><span><b>Teil 1 · Gruppen</b>Ein Berufsfeld unter der Lupe</span></div>
+<div class="f hi" style="--m:22"><strong class="pk">22′</strong><span><b>Teil 2 · Ich</b>Mein Profil + KI</span></div>
+<div class="f" style="--m:7"><strong>5′</strong><span><b>Ausblick</b></span></div>
+</div>
+<p class="say f"><b>Am Ende:</b> deine persönliche KI-Regel.</p>
+</div>
+<div class="foot"><b>PROVOID × deepvelop</b><span>Zukunft. Arbeit. Ich.</span></div>
+</div>
+</section>
+
+<!-- 3 Input Start + Umfrage -->
+<section class="slide" data-n="Mini-Umfrage per Handzeichen: Wer hat schon einen Wunschberuf oder ein Wunschstudium? (Klick) Und wer glaubt, dass KI genau diesen Beruf bis 2030 verändert? – Merkt euch eure Antwort, wir kommen darauf zurück. Ich gebe euch jetzt ein paar Zahlen: keine Prognosen, sondern Werkzeuge zum Denken.">
+<div class="stage">
+<div class="k a">Kurz-Input · 10 Minuten</div>
+<h1 class="a" style="font-size:6.4cqw">Was KI mit Arbeit macht</h1>
+<div class="body">
+<div class="row" style="--c:2">
+<div class="card f" style="min-height:20cqw"><div class="t">Hand hoch</div><div class="h">Wer hat schon einen Wunschberuf oder ein Wunschstudium?</div></div>
+<div class="card hi f" style="min-height:20cqw"><div class="t">Und</div><div class="h">Wer glaubt, KI verändert genau diesen Beruf bis 2030?</div></div>
+</div>
+</div>
+<div class="foot"><b>PROVOID × deepvelop</b><span>Merkt euch eure Antwort.</span></div>
+</div>
+</section>
+
+<!-- 4 WEF -->
+<section class="slide" data-n="Weltweit entstehen bis 2030 rund 170 Millionen neue Jobs (Klick) – 92 Millionen fallen weg (Klick) – unterm Strich mehr Arbeit, aber andere. Für eure Wahl: Die Frage ist nicht, ob es Arbeit gibt, sondern ob ihr zu den neuen Jobs passt.">
+<div class="stage">
+<div class="k a">Weltweit bis 2030</div>
+<h2 class="a">Jobs verschwinden – und neue entstehen</h2>
+<div class="body">
+<div class="row">
+<div class="card f" style="min-height:22cqw"><div class="big pk" style="font-size:6.4cqw"><span data-c="170">0</span> Mio.</div><p style="font-size:2.4cqw">neue Jobs</p></div>
+<div class="card f" style="min-height:22cqw"><div class="big" style="font-size:6.4cqw"><span data-c="92">0</span> Mio.</div><p style="font-size:2.4cqw">fallen weg</p></div>
+<div class="card hi f" style="min-height:22cqw"><div class="big pk" style="font-size:6.4cqw">+<span data-c="78">0</span> Mio.</div><p style="font-size:2.4cqw">unterm Strich</p></div>
+</div>
+<p class="say f"><b>Heißt:</b> Für jeden Job, der wegfällt, entstehen fast zwei neue – aber oft andere.</p>
+</div>
+<div class="foot"><b>PROVOID × deepvelop</b><span>Quelle: World Economic Forum, Future of Jobs Report 2025</span></div>
+</div>
+</section>
+
+<!-- 5 Könnte vs tut -->
+<section class="slide" data-n="Anthropic, die Firma hinter dem KI-Modell Claude, hat gemessen: Was könnte KI theoretisch (Klick: 94 %) – und was tut sie wirklich (Klick: 33 %)? Zwischen ‚KI kann das‘ und ‚die Firma macht das so‘ liegen Jahre: Recht, Software, Gewohnheiten, Verantwortung. Diese Lücke ist eure Zeit. (Falls gefragt: die 33 % beruhen auf Claude-Nutzungsdaten.)">
+<div class="stage">
+<style>
+.cmp{display:grid;grid-template-columns:26cqw minmax(0,1fr) 15cqw;gap:3cqw;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:.7cqw;padding:3cqw}
+.cmp+.cmp{margin-top:-.6cqw}
+.cmp p{color:var(--lav);font-size:2.3cqw}
+.cmp .bar{height:5cqw}
+.cmp .big{font-size:6.4cqw;text-align:right}
+</style>
+<div class="k a">Studie der KI-Firma Anthropic · März 2026 · Beispiel: Computer- und Mathe-Berufe</div>
+<h2 class="a">Was KI könnte – und was sie wirklich tut</h2>
+<div class="body">
+<div class="cmp f"><p>könnte KI theoretisch beschleunigen</p><div class="bar"><i style="--w:94%"></i></div><div class="big"><span data-c="94">0</span> %</div></div>
+<div class="cmp f"><p>wird heute wirklich mit KI erledigt</p><div class="bar"><i class="p" style="--w:33%"></i></div><div class="big pk"><span data-c="33">0</span> %</div></div>
+<p class="say f"><b>Heißt:</b> KI könnte viel mehr, als Firmen heute nutzen. Umstellen braucht Zeit – und diese Zeit ist eure.</p>
+</div>
+<div class="foot"><b>PROVOID × deepvelop</b><span>Quelle: Anthropic, „Labor market impacts of AI: A new measure and early evidence“ (05.03.2026)</span></div>
+</div>
+</section>
+
+<!-- 6 Ranking -->
+<section class="slide" data-n="Ganz oben die Bürojobs, ganz unten Bau und Transport. (Klick) Wichtig: ‚Könnte beschleunigen‘ heißt nicht ‚ersetzt‘. Medizin liegt bei 60 % – und trotzdem gibt es 2030 Ärztinnen. Sie schreiben weniger und reden mehr. Rückfrage: Wo liegt euer Wunschfeld?">
+<div class="stage">
+<style>
+.rk{display:grid;grid-template-columns:24cqw minmax(0,1fr) 8cqw;gap:1.15cqw 2cqw;align-items:center}
+.rk p{font-size:2.05cqw;color:var(--lav)}
+.rk b{font-size:2.2cqw;font-weight:500;text-align:right}
+.rk .bar{height:2.6cqw}
+.rk>*{opacity:0;transition:opacity .5s;transition-delay:var(--d)}
+.on .rk>*{opacity:1}
+.rk .bar i{transition-delay:calc(var(--d) + .1s)}
+</style>
+<div class="k a">Anthropic · so viel der Aufgaben KÖNNTE KI beschleunigen</div>
+<h2 class="a">Wo KI theoretisch am meisten übernehmen könnte</h2>
+<div class="body auto" style="gap:2.8cqw"><div class="rk" id="rank"></div>
+<p class="say f"><b>Könnte</b> heißt nicht <b>ersetzt</b>: Ärztinnen gibt es 2030 trotzdem – sie schreiben weniger und reden mehr.</p></div>
+<div class="foot"><b>PROVOID × deepvelop</b><span>Quelle: Anthropic, Labor market impacts of AI (05.03.2026), Werte laut Euronews (14.03.2026)</span></div>
+</div>
+</section>
+
+<!-- 7 Ohne KI -->
+<section class="slide" data-n="Die andere Seite: Fast jede und jeder Dritte arbeitet bisher ganz ohne KI – Berufe einzeln einklicken. Wer mit Händen und vor Ort arbeitet, ist kaum betroffen. Kein Plädoyer gegen Studium – aber ‚Abi = Büro = sicher‘ stimmt nicht mehr automatisch.">
+<div class="stage">
+<style>
+.tags{display:flex;flex-wrap:wrap;gap:1.6cqw}
+.tags span{font-size:3cqw;padding:1.8cqw 3.2cqw;border:1px solid var(--line);background:var(--card);border-radius:6cqw}
+</style>
+<div class="k a">Anthropic · die andere Seite</div>
+<h2 class="a">Fast jede:r Dritte arbeitet bisher ohne KI</h2>
+<div class="body" style="gap:3.4cqw">
+<div class="tags"><span class="f">Köchinnen und Köche</span><span class="f">Kfz-Mechaniker:innen</span><span class="f">Rettungsschwimmer:innen</span><span class="f">Barkeeper</span><span class="f">Spülkräfte</span></div>
+<p class="say f"><b>Heißt:</b> Wer mit Händen und vor Ort arbeitet, ist kaum betroffen. „Abi = Büro = sicher“ gilt nicht mehr automatisch.</p>
+</div>
+<div class="foot"><b>PROVOID × deepvelop</b><span>Quelle: Anthropic, Labor market impacts of AI (05.03.2026)</span></div>
+</div>
+</section>
+
+<!-- 8 Drei Zukünfte -->
+<section class="slide" data-n="Forschende von Anthropic haben drei Szenarien für die USA 2030 durchgerechnet. Gemäßigt: KI wirkt wie damals das Internet. Stark: Revolution im Büro. Extrem: KI ist fast überall besser. (Klick) Das Entscheidende: Die Forschenden sagen ausdrücklich, dass sie nicht wissen, welches eintritt.">
+<div class="stage">
+<div class="k a">Anthropic Institute · drei Szenarien für 2030 (USA)</div>
+<h2 class="a">Drei mögliche Zukünfte – keine Vorhersage</h2>
+<div class="body">
+<div class="row">
+<div class="card f" style="min-height:22cqw;justify-content:space-between"><div class="t">1 · Gemäßigt</div><div class="h">Wie das Internet</div><p>KI hilft – aber langsam</p></div>
+<div class="card f" style="min-height:22cqw;justify-content:space-between"><div class="t">2 · Stark</div><div class="h">Revolution im Büro</div><p>KI kann die Hälfte der Bildschirmarbeit</p></div>
+<div class="card hi f" style="min-height:22cqw;justify-content:space-between"><div class="t">3 · Extrem</div><div class="h">Tiefgreifender Umbruch</div><p>KI ist fast überall besser</p></div>
+</div>
+<p class="say f"><b>Wichtig:</b> Niemand weiß, welches eintritt – die Forschenden nennen keine Wahrscheinlichkeiten.</p>
+</div>
+<div class="foot"><b>PROVOID × deepvelop</b><span>Quelle: Anthropic Institute, Economic Scenarios for Transformative AI (September 2026)</span></div>
+</div>
+</section>
+
+<!-- 9 Vergleich -->
+<section class="slide" data-n="Zeile für Zeile einklicken. Die unterste Zeile ist die wichtigste: In allen drei Szenarien steigen die Löhne in Handwerk, Pflege & Co. stärker als im Büro. Im extremen Fall ist fast jede:r Fünfte im Büro arbeitslos. Nuance: Im gemäßigten Szenario ist die Arbeitslosigkeit genauso hoch wie ohne KI. US-Zahlen. Details im Anhang.">
+<div class="stage">
+<div class="k a">Alle drei im Vergleich · 2030</div>
+<h2 class="a">Egal welches Szenario: Handwerk und Pflege gewinnen</h2>
+<div class="body">
+<table>
+<tr><th></th><th>Gemäßigt</th><th>Stark</th><th>Extrem</th></tr>
+<tr class="f"><td>Arbeitslos in Büro- und Bildschirmjobs</td><td>2,9 % <small class="mute" style="font-size:1.4cqw">wie ohne KI</small></td><td>4,5 %</td><td class="pk">17,9 %</td></tr>
+<tr class="f"><td>Löhne in Büro- und Bildschirmjobs</td><td>+0,4 %</td><td>−0,3 %</td><td class="pk">−11,5 %</td></tr>
+<tr class="f"><td>Löhne in Handwerk, Pflege &amp; Co.</td><td>+1,1 %</td><td>+5,9 %</td><td>+33,6 %</td></tr>
+</table>
+<p class="say f"><b>In allen drei:</b> Wer mit Händen und Menschen arbeitet, gewinnt mehr als das Büro.</p>
+</div>
+<div class="foot"><b>PROVOID × deepvelop</b><span>Quelle: Anthropic Institute, Working Paper 2026-02, Tabelle 3 · USA · Löhne: Abweichung von einer Welt ohne KI</span></div>
+</div>
+</section>
+
+<!-- 10 Teil 1 -->
+<section class="slide" data-n="Überleitung: Ihr teilt euch jetzt in drei Gruppen auf – jede nimmt sich ein Berufsfeld vor und zerlegt einen typischen Beruf in seine Tätigkeiten.">
+<div class="stage">
+<div class="body" style="padding:0">
+<div class="k a">Teil 1 · Gruppenarbeit · 20 Minuten</div>
+<div class="num a">1</div>
+<h1 class="a" style="font-size:6cqw">Ein Berufsfeld unter der Lupe</h1>
+<p class="lead a">Was verändert KI dort wirklich – Tätigkeit für Tätigkeit?</p>
+</div>
+</div>
+</section>
+
+<!-- 11 Beispiel Ärztin -->
+<section class="slide" data-n="Beispiel Zeile für Zeile. Ein Beruf besteht aus vielen Tätigkeiten – KI trifft nicht alle gleich. Nicht Berufe verschwinden, Tätigkeiten verschieben sich. Neu dazu: KI-Ergebnisse kritisch prüfen.">
+<div class="stage">
+<div class="k a">So geht’s · Beispiel Ärztin</div>
+<h2 class="a">Ein Beruf, viele Tätigkeiten – KI trifft nicht alle gleich</h2>
+<div class="body">
+<table>
+<tr><th>Tätigkeit</th><th class="c">KI übernimmt</th><th class="c">KI hilft</th><th class="c">Bleibt menschlich</th></tr>
+<tr class="f"><td>Arztbrief schreiben</td><td class="c"><i class="dot"></i></td><td></td><td></td></tr>
+<tr class="f"><td>Röntgenbilder auswerten</td><td></td><td class="c"><i class="dot"></i></td><td></td></tr>
+<tr class="f"><td>Diagnose mit Patientin besprechen</td><td></td><td></td><td class="c"><i class="dot"></i></td></tr>
+<tr class="f"><td>Über die Behandlung entscheiden</td><td></td><td class="c"><i class="dot"></i></td><td class="c"><i class="dot"></i></td></tr>
+</table>
+<p class="say f"><b>2030:</b> weniger Schreibarbeit, mehr Gespräch – und neu: KI-Ergebnisse kritisch prüfen.</p>
+</div>
+<div class="foot"><b>PROVOID × deepvelop</b><span>Beispiel zur Veranschaulichung, keine Messung</span></div>
+</div>
+</section>
+
+<!-- 12 Gruppenarbeit -->
+<section class="slide" data-t="15" data-n="Erst die Berufsfelder einblenden – jede Gruppe (3/3/4) wählt eins. Dann die vier Schritte. Timer starten (15 Minuten). Bei Schritt 4 auf den Input verweisen: Was heißt das Ranking, was heißen die Szenarien für euren Beruf?">
+<div class="stage">
+<style>
+.fld{display:flex;flex-wrap:wrap;gap:1.2cqw}
+.fld span{font-size:2.3cqw;padding:1.2cqw 2.4cqw;border:1px solid var(--line);background:var(--card);border-radius:6cqw}
+.fld span.hi{border-color:var(--pink);color:var(--pink)}
+.steps .card{min-height:17cqw;justify-content:flex-start;padding:2.4cqw}
+.steps .t{font-size:1.7cqw}
+.steps .h{font-size:2.5cqw;line-height:1.25}
+</style>
+<div class="k a">Gruppenarbeit · 15 Minuten · 3 Gruppen</div>
+<h2 class="a">Zerlegt euer Berufsfeld</h2>
+<div class="body" style="gap:2.6cqw">
+<div class="fld f"><span>Medizin &amp; Pflege</span><span>Recht</span><span>IT</span><span>Wirtschaft</span><span>Medien</span><span>Bildung</span><span>Handwerk</span><span class="hi">oder euer eigenes Feld</span></div>
+<div class="row steps" style="--c:4;gap:1.4cqw">
+<div class="card f"><div class="t">1 · 2 Min.</div><div class="h">Feld und einen typischen Beruf wählen</div></div>
+<div class="card f"><div class="t">2 · 4 Min.</div><div class="h">Fünf Tätigkeiten aus dem Arbeitsalltag</div></div>
+<div class="card f"><div class="t">3 · 5 Min.</div><div class="h">Sortieren: übernimmt, hilft, menschlich</div></div>
+<div class="card hi f"><div class="t">4 · 4 Min.</div><div class="h">2030: Was fällt weg, was kommt dazu?</div></div>
+</div>
+</div>
+<div class="foot"><b>PROVOID × deepvelop</b><span></span></div>
+</div>
+</section>
+
+<!-- 13 Auswertung -->
+<section class="slide" data-t="5" data-n="Jede Gruppe ein Satz, Kachel jeweils einklicken, wenn die Gruppe dran ist. Dann die Frage an alle: Was bleibt in allen Berufsfeldern menschlich? (Meist: Gespräch, Verantwortung, Entscheiden.)">
+<div class="stage">
+<div class="k a">Auswertung · 5 Minuten</div>
+<h2 class="a">Ein Satz pro Gruppe</h2>
+<div class="body">
+<p class="say a" style="font-size:2.6cqw">„In <b>unserem Berufsfeld</b> fällt 2030 … weg – und dazu kommt …“</p>
+<div class="row">
+<div class="card f" style="min-height:15cqw;justify-content:flex-start"><div class="t">Gruppe 1</div><div class="h">Berufsfeld: …</div></div>
+<div class="card f" style="min-height:15cqw;justify-content:flex-start"><div class="t">Gruppe 2</div><div class="h">Berufsfeld: …</div></div>
+<div class="card hi f" style="min-height:15cqw;justify-content:flex-start"><div class="t">Gruppe 3</div><div class="h">Berufsfeld: …</div></div>
+</div>
+<p class="f" style="font-size:2.6cqw">Was bleibt in <span class="pk">allen</span> Berufsfeldern menschlich?</p>
+</div>
+<div class="foot"><b>PROVOID × deepvelop</b><span>Zukunft. Arbeit. Ich.</span></div>
+</div>
+</section>
+
+<!-- 14 Teil 2 -->
+<section class="slide" data-n="Überleitung: Ihr wisst jetzt, was sich in Berufen verschiebt. Jetzt geht es um euch: Wie nutzt ihr KI so, dass sie zu eurem Denken passt – und es nicht ersetzt?">
+<div class="stage">
+<div class="body" style="padding:0">
+<div class="k a">Teil 2 · 22 Minuten</div>
+<div class="num a">2</div>
+<h1 class="a" style="font-size:6cqw">Mein Profil + KI</h1>
+<p class="lead a">Wie nutze ich KI so, dass sie zu mir passt?</p>
+</div>
+</div>
+</section>
+
+<!-- 15 Erst selbst denken -->
+<section class="slide" data-n="MIT-Studie: Wer zuerst selbst geschrieben und danach KI genutzt hat, war im Gehirn aktiver und erinnerte sich besser. Ehrlich dazusagen: kleine Studie, Preprint – aber ein klares Muster, das zu dem passt, was wir aus der Lernforschung kennen.">
+<div class="stage">
+<div class="body" style="padding:0">
+<div class="k a">Die Reihenfolge zählt</div>
+<h1 class="a" style="font-size:8cqw">Erst selbst denken.</h1>
+<h1 class="f pk" style="font-size:8cqw">Dann KI.</h1>
+<p class="lead f" style="max-width:70cqw">Wer zuerst selbst schrieb und danach KI nutzte, war aktiver und erinnerte sich besser.</p>
+</div>
+<div class="foot"><b>PROVOID × deepvelop</b><span>Quelle: Kosmyna et al., MIT Media Lab, 2025 (Preprint, kleine Stichprobe) · No brain, no gain.</span></div>
+</div>
+</section>
+
+<!-- 16 ViQ -->
+<section class="slide" data-n="Ihr kennt euer ViQ-Ergebnis schon. Kurz auffrischen, System für System einklicken: Aufnehmen – eher spezifisch oder automatisch? Bewerten – eher objektiv oder persönlich? Wichtig: Das sind Ausprägungen, keine Stärken und Schwächen – jedes System hat seinen Wert. Merkt euch: welches System bei euch am stärksten ausgeprägt ist und welches am wenigsten.">
+<div class="stage">
+<style>
+.viq{display:grid;grid-template-columns:13cqw repeat(2,minmax(0,1fr));gap:1.6cqw;align-items:stretch}
+.viq>p{align-self:center;color:var(--mute);font-size:1.9cqw}
+.viq .card{display:grid;grid-template-columns:7cqw 1fr;gap:1.6cqw;align-items:center;min-height:13cqw}
+.viq .L{font-size:7cqw;color:var(--pink);font-weight:500;line-height:1}
+.viq strong{font-size:2.8cqw;font-weight:500}
+.viq .card p{margin-top:.4cqw;font-size:1.85cqw}
+</style>
+<div class="k a">ViQ® · die vier Denksysteme · euer Ergebnis kennt ihr schon</div>
+<h2 class="a">Wie nimmst du auf – und wie bewertest du?</h2>
+<div class="body">
+<div class="viq">
+<p></p><p class="a">Eher so …</p><p class="a">… oder eher so?</p>
+<p class="a">Aufnehmen</p>
+<div class="card f"><span class="L">S</span><div><strong>Spezifisch</strong><p>detailgenau · realistisch · strukturiert</p></div></div>
+<div class="card f"><span class="L">A</span><div><strong>Automatisch</strong><p>intuitiv · flexibel · unabhängig</p></div></div>
+<p class="a">Bewerten</p>
+<div class="card f"><span class="L">O</span><div><strong>Objektiv</strong><p>logisch · planend · analytisch</p></div></div>
+<div class="card f"><span class="L">P</span><div><strong>Persönlich</strong><p>ganzheitlich · empathisch · erfahrungsstark</p></div></div>
+</div>
+</div>
+<div class="foot"><b>PROVOID × deepvelop</b><span>Quellen: Scheffer &amp; Loerwald; ViQ-Kurzinformation (MassineScheffer GmbH)</span></div>
+</div>
+</section>
+
+<!-- 17 Zwei Wege -->
+<section class="slide" data-n="Zwei Wege – bewusst ohne Stärke/Schwäche, denn ViQ beschreibt Ausprägungen. Ausprägung fördern: KI als Verstärker für das, wie du ohnehin gern denkst. (Klick) Gegenpol ergänzen: KI als Gegenspieler – sie nimmt dir das ab, was du sonst wenig oder ungern tust. (Klick) Wichtig: Abnehmen heißt nicht blind übernehmen – du prüfst, was sie liefert, und entscheidest selbst.">
+<div class="stage">
+<div class="k a">Dein ViQ® + KI</div>
+<h2 class="a">Zwei Wege, KI für dich zu nutzen</h2>
+<div class="body">
+<div class="row" style="--c:2">
+<div class="card f" style="min-height:23cqw;justify-content:space-between"><div class="t">Weg 1 · dein am stärksten ausgeprägtes System</div><div class="h" style="font-size:4.4cqw">Ausprägung <span class="pk">fördern</span></div><p>KI als Verstärker: Du kommst mit der Art, wie du ohnehin gern denkst, weiter, schneller und tiefer.</p></div>
+<div class="card hi f" style="min-height:23cqw;justify-content:space-between"><div class="t">Weg 2 · dein am wenigsten ausgeprägtes System</div><div class="h" style="font-size:4.4cqw">Gegenpol <span class="pk">ergänzen</span></div><p>KI als Gegenspieler: Sie nimmt dir das ab, was du sonst wenig oder ungern tust.</p></div>
+</div>
+<p class="say f"><b>Achtung:</b> Abnehmen heißt nicht blind übernehmen – du prüfst, was sie liefert, und entscheidest.</p>
+</div>
+<div class="foot"><b>PROVOID × deepvelop</b><span>Zukunft. Arbeit. Ich.</span></div>
+</div>
+</section>
+
+<!-- 18 Gemeinsam erarbeiten -->
+<section class="slide" data-n="Gemeinsam erarbeiten. Situation vorlesen (oben rechts umschaltbar: Studienwahl, Praktikum, Gruppenreferat). Dann Feld für Feld einklicken und fragen: Wie würde ein S-Typ hier KI nutzen, um wahrzunehmen? Wie ein A-Typ? Wie würde ein O-Typ KI nutzen, um zu entscheiden und zu handeln? Wie ein P-Typ? Antworten direkt ins Feld tippen (Feld anklicken). Danach mit ‚Beispiel‘ eine mögliche Antwort zeigen – jeweils: eigene Ausprägung fördern und Gegenpol ergänzen. Tipp: Wer selbst S ist, beantwortet zuerst die S-Frage.">
+<div class="stage">
+<style>
+.sit{display:flex;gap:1.6cqw;align-items:center;background:var(--card);border:1px solid var(--pink);border-radius:.7cqw;padding:1.4cqw 2cqw}
+.sit .t{color:var(--pink);font-size:1.5cqw;white-space:nowrap}
+.sit .x{flex:1;font-size:2.1cqw;line-height:1.3;outline:none}
+.sw{display:flex;gap:.6cqw}
+.sw button{font:inherit;font-size:1.3cqw;color:var(--lav);background:transparent;border:1px solid var(--line);border-radius:3cqw;padding:.6cqw 1.2cqw;cursor:pointer;min-height:44px}
+.sw button.on{color:var(--bg);background:var(--pink);border-color:var(--pink)}
+.qd{display:grid;grid-template-columns:11cqw repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:1.2cqw;flex:1;min-height:0}
+.qd>p{align-self:center;color:var(--mute);font-size:1.7cqw;line-height:1.25}
+.q{position:relative;background:var(--card);border:1px solid var(--line);border-radius:.7cqw;padding:1.4cqw 1.8cqw;display:flex;flex-direction:column;gap:.8cqw;min-height:0}
+.q .hd{display:flex;align-items:baseline;gap:1.2cqw}
+.q .L{font-size:3.6cqw;color:var(--pink);font-weight:500;line-height:1}
+.q .hd span{font-size:1.75cqw;line-height:1.25}
+.q .ed{flex:1;font-size:1.85cqw;line-height:1.35;color:var(--ink);outline:none;border-top:1px dashed var(--line);padding-top:.8cqw;overflow:auto;cursor:text}
+.q .ed:empty::before{content:"Ideen der Klasse hier eintippen …";color:#5f5c95}
+.q .ex{display:none;flex:1;font-size:1.65cqw;line-height:1.4;color:var(--lav);border-top:1px solid var(--pink);padding-top:.8cqw}
+.q .ex b{color:var(--pink);font-weight:500}
+.q.show .ex{display:block}.q.show .ed{display:none}
+.q button{position:absolute;right:1.2cqw;top:1.2cqw;font:inherit;font-size:1.25cqw;color:var(--lav);background:#121142;border:1px solid var(--line);border-radius:3cqw;padding:.4cqw 1.1cqw;cursor:pointer;min-height:32px}
+.q.show button{color:var(--pink);border-color:var(--pink)}
+</style>
+<div class="k a">Gemeinsam erarbeiten · ein konkretes Beispiel</div>
+<h2 class="a" style="font-size:3.1cqw">Wie würde welcher Typ hier KI nutzen?</h2>
+<div class="body" style="gap:1.4cqw;padding-top:1.6cqw;justify-content:flex-start">
+<div class="sit a"><span class="t">Situation</span><div class="x" id="sitx" contenteditable="true" spellcheck="false"></div><div class="sw" id="sw"></div></div>
+<div class="qd" id="qd">
+<p class="a">Wahrnehmen</p>
+<div class="q f" data-k="S"></div><div class="q f" data-k="A"></div>
+<p class="a">Entscheiden &amp; Handeln</p>
+<div class="q f" data-k="O"></div><div class="q f" data-k="P"></div>
+</div>
+</div>
+<div class="foot"><b>PROVOID × deepvelop</b><span>PROVOID-Einordnung auf Basis der ViQ-Systembeschreibungen (Scheffer &amp; Loerwald) · Beispiele zur Anregung</span></div>
+</div>
+</section>
+
+<!-- 19 Prompt-Starter -->
+<section class="slide" data-n="Zwei Satzanfänge zum Mitnehmen. Immer: erst selbst Gedanken notieren, dann fragen – und das Ergebnis prüfen.">
+<div class="stage">
+<div class="k a">Zum Ausprobieren · Prompt-Starter</div>
+<h2 class="a">Ein erster Satz an die KI</h2>
+<div class="body">
+<div class="row" style="--c:2">
+<div class="card f" style="min-height:23cqw;justify-content:flex-start"><div class="t">Ausprägung fördern</div><div class="h" style="font-size:3cqw;line-height:1.3">„Mir liegt es, … Hilf mir, damit bei … noch einen Schritt weiterzugehen.“</div></div>
+<div class="card hi f" style="min-height:23cqw;justify-content:flex-start"><div class="t">Gegenpol ergänzen</div><div class="h" style="font-size:3cqw;line-height:1.3">„… liegt mir nicht so. Übernimm diesen Teil – und erklär mir, wie du vorgegangen bist.“</div></div>
+</div>
+<p class="say f"><b>Immer:</b> erst selbst Gedanken notieren, dann fragen – und das Ergebnis prüfen.</p>
+</div>
+<div class="foot"><b>PROVOID × deepvelop</b><span>Zukunft. Arbeit. Ich.</span></div>
+</div>
+</section>
+
+<!-- 20 Arbeitsphase -->
+<section class="slide" data-t="14" data-n="Schritte einklicken, dann Timer starten (14 Minuten). 1 · 3 Min allein: Was ist meine Ausprägung? Wozu nutze ich KI gerade – wozu könnte ich sie nutzen? 2 · 7 Min zu zweit: eine Tätigkeit aus dem Berufsfeld von Teil 1 wählen, bei der KI helfen kann – Vorgehen durchspielen und mit dem eigenen Profil verbinden (Folie 18 als Vorlage). 3 · 4 Min allein: Wie will ich KI künftig nutzen – privat und für meinen Beruf? Ergebnis als KI-Regel aufschreiben.">
+<div class="stage">
+<style>
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw}
+.ph .card{justify-content:flex-start;padding:2.2cqw 2.4cqw;min-height:25cqw}
+.ph .h{font-size:2.45cqw;line-height:1.2;margin-bottom:1.2cqw}
+.ph ul{padding:0;margin:0;display:grid;gap:.8cqw}
+.ph li{list-style:none;font-size:1.8cqw;line-height:1.3;color:var(--lav);padding-left:1.6cqw;position:relative}
+.ph li::before{content:"";position:absolute;left:0;top:.6em;width:.6cqw;height:.6cqw;border-radius:50%;background:var(--pink)}
+.rule{background:var(--card);border:1px solid var(--pink);border-radius:.7cqw;padding:1.8cqw 2.4cqw;font-size:2.15cqw;line-height:1.45}
+.rule b{color:var(--pink);font-weight:500}
+</style>
+<div class="k a">Arbeitsphase · 14 Minuten</div>
+<h2 class="a">Mein Profil, meine KI</h2>
+<div class="body" style="gap:1.8cqw">
+<div class="ph">
+<div class="card f"><div class="t">1 · Allein · 3 Min.</div><div class="h">Mein Profil und KI</div><ul><li>Was ist meine Ausprägung?</li><li>Wozu nutze ich KI gerade?</li><li>Wozu könnte ich sie nutzen?</li></ul></div>
+<div class="card f"><div class="t">2 · Zu zweit · 7 Min.</div><div class="h">Eine Tätigkeit aus deinem Berufsfeld</div><ul><li>Wähle eine Tätigkeit, bei der KI helfen kann.</li><li>Wie würde ich vorgehen?</li><li>Was hat das mit meinem Profil zu tun?</li></ul></div>
+<div class="card hi f"><div class="t">3 · Allein · 4 Min.</div><div class="h">Wie will ich KI künftig nutzen?</div><ul><li>privat</li><li>im Hinblick auf meinen Beruf</li></ul></div>
+</div>
+<div class="rule f"><b>Meine KI-Regel:</b> Privat nutze ich KI für … · Für meinen Beruf nutze ich KI für … · Ich prüfe immer: …</div>
+</div>
+<div class="foot"><b>PROVOID × deepvelop</b><span></span></div>
+</div>
+</section>
+
+<!-- 21 Steenfatt -->
+<section class="slide" data-n="Impuls zum Schluss. Welcher Beruf 2030 sicher ist, weiß niemand – das haben die drei Szenarien gezeigt. Was euch begeistert, lernt ihr tiefer und bleibt dran. (Klick) Frage stehen lassen, nicht beantworten lassen: Was würdest du studieren, wenn es keine Jobaussichten gäbe?">
+<div class="stage">
+<div class="body" style="padding:0">
+<div class="k a">Impuls zum Schluss · nach Niklas Steenfatt, „Wozu noch studieren?“</div>
+<h1 class="a" style="font-size:5.4cqw;line-height:1.1">Wähle dein Studium nach <span class="pk">Begeisterung</span> – nicht nach dem planbarsten Beruf.</h1>
+<p class="lead a" style="max-width:74cqw">Welcher Beruf 2030 sicher ist, weiß niemand – das haben die Szenarien gezeigt. Was dich begeistert, lernst du tiefer und bleibst dran.</p>
+<p class="say f" style="margin-top:2cqw;font-size:3cqw">Was würdest du studieren, wenn es keine Jobaussichten gäbe?</p>
+</div>
+<div class="foot"><b>PROVOID × deepvelop</b><span>Video: Niklas Steenfatt, „Wozu noch studieren?“, YouTube, Oktober 2026</span></div>
+</div>
+</section>
+
+<!-- 22 Schluss -->
+<section class="slide" data-n="Danke. Hinweis auf provoid.de und deepvelop.de.">
+<div class="stage">
+<svg class="orb a" viewBox="0 0 400 400" aria-hidden="true">
+<circle cx="200" cy="200" r="190" stroke="#2c2b62"/><circle cx="200" cy="200" r="150" stroke="#3a3970"/><circle cx="200" cy="200" r="100" stroke="#ec6a9c" opacity=".6"/>
+<g class="spin"><circle cx="200" cy="50" r="6" fill="#ec6a9c"/></g><g class="spin2"><circle cx="390" cy="200" r="3.5" fill="#b9b6e6"/></g>
+</svg>
+<div class="foot" style="top:5.6cqw;bottom:auto"><b>PROVOID × deepvelop</b></div>
+<div class="body" style="position:relative;padding:0">
+<div class="k a">Zukunft. Arbeit. Ich.</div>
+<h1 class="a" style="font-size:6.6cqw">Die Zukunft ist offen.<br><span class="pk">Entscheidend ist, wer denkt.</span></h1>
+<p class="lead a">provoid.de · deepvelop.de</p>
+</div>
+</div>
+</section>
+
+<!-- 23-25 Anhang -->
+<section class="slide" data-n="Anhang. Nur bei Nachfragen zeigen." data-a="1"></section>
+<section class="slide" data-n="Anhang. Nur bei Nachfragen zeigen." data-a="2"></section>
+<section class="slide" data-n="Anhang. Nur bei Nachfragen zeigen." data-a="3"></section>
+
+<!-- 26 Quellen -->
+<section class="slide" data-n="Quellen.">
+<div class="stage">
+<style>.src{padding:0;display:grid;gap:1.4cqw}.src li{font-size:2cqw;color:var(--lav);list-style:none;border-left:.3cqw solid var(--line);padding-left:1.6cqw}.src b{color:var(--ink);font-weight:500}</style>
+<div class="k a">Zum Nachlesen</div>
+<h2 class="a">Quellen</h2>
+<div class="body"><ul class="src">
+<li class="a"><b>World Economic Forum:</b> Future of Jobs Report 2025 (Januar 2025)</li>
+<li class="a"><b>Anthropic:</b> Labor market impacts of AI (05.03.2026); Werte je Feld laut Euronews (14.03.2026)</li>
+<li class="a"><b>Anthropic Institute:</b> Economic Scenarios for Transformative AI, Working Paper 2026-02 (September 2026)</li>
+<li class="a"><b>Kosmyna et al.:</b> Your Brain on ChatGPT, MIT Media Lab (Juni 2025, Preprint)</li>
+<li class="a"><b>Niklas Steenfatt:</b> Wozu noch studieren? YouTube (Oktober 2026)</li>
+<li class="a"><b>ViQ®:</b> viqtest.com; Scheffer &amp; Loerwald; ViQ-Kurzinformation (MassineScheffer GmbH)</li>
+</ul></div>
+<div class="foot"><b>PROVOID × deepvelop</b><span>Stand der Recherche: 15. Dezember 2026</span></div>
+</div>
+</section>
+
+</div>
+
+<style>
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:.6rem;padding:.6rem;font:14px Outfit,sans-serif;color:var(--mute);opacity:0;transition:opacity .3s;z-index:5}
+body.mv #ui,#ui:focus-within{opacity:1}
+#ui button,#tm{font:inherit;color:var(--ink);background:#1b1a4acc;border:1px solid var(--line);border-radius:2rem;min-width:44px;min-height:44px;padding:0 1rem;cursor:pointer}
+#ui button:focus-visible,#tm:focus-visible{outline:2px solid var(--pink)}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--pink);transition:width .5s;z-index:5}
+#tm{position:fixed;right:1.2rem;bottom:1.2rem;font-size:20px;display:none;z-index:6}
+#tm.run{border-color:var(--pink);color:var(--pink)}
+#tm.end{background:var(--pink);color:var(--bg)}
+#notes{position:fixed;left:50%;bottom:4.2rem;translate:-50% 0;width:min(900px,92vw);background:#121142f2;border:1px solid var(--line);border-radius:12px;padding:1rem 1.3rem;font:17px/1.5 Outfit,sans-serif;color:var(--ink);display:none;z-index:6}
+#notes.open{display:block}
+#notes small{display:block;color:var(--pink);margin-bottom:.3rem;font-size:13px}
+#steps{position:fixed;right:1.2rem;top:1rem;display:flex;gap:6px;z-index:5}
+#steps i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+#steps i.in{background:var(--pink)}
+</style>
+<div id="prog"></div>
+<div id="steps" aria-hidden="true"></div>
+<button id="tm" type="button"></button>
+<div id="notes"><small>Notizen · Taste N</small><div id="nt"></div></div>
+<nav id="ui">
+<button id="pv" type="button" aria-label="Zurück">←</button>
+<span id="ct">1 / 26</span>
+<button id="nx" type="button" aria-label="Weiter">→</button>
+<button id="nb" type="button">Notizen</button>
+<button id="fs" type="button">Vollbild</button>
+</nav>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const foot=(s)=>`<div class="foot"><b>PROVOID × deepvelop</b><span>${s}</span></div>`;
+
+const rank=[['Computer & Mathe',94],['Wirtschaft & Finanzen',94],['Recht',89],['Kunst & Medien',84],['Bildung',62],['Gesundheitsberufe',60],['Bau',17],['Transport',12]];
+document.getElementById('rank').innerHTML=rank.map(([n,v],i)=>{const d=`style="--d:${300+i*140}ms"`;return `<p ${d}>${n}</p><div class="bar" ${d}><i class="${i<4?'p':''}" style="--w:${v}%"></i></div><b ${d}>${v} %</b>`}).join('');
+
+const sc=[
+['1 von 3 · Gemäßigt','Wie das Internet','KI hilft – aber langsam: nur ein kleiner Teil der Aufgaben, oft als Assistenz.',['+1,6 %','2,9 %','+0,4 %','+1,1 %'],'Kaum Verwerfungen – Arbeitslosigkeit im Büro so hoch wie ohne KI.'],
+['2 von 3 · Stark','Revolution im Büro','KI kann die Hälfte der Bildschirmarbeit – oft selbstständig, aber nicht in jeder Firma.',['+8,3 %','4,5 %','−0,3 %','+5,9 %'],'Bürolöhne stagnieren, Handwerk und Pflege legen deutlich zu.'],
+['3 von 3 · Extrem','Tiefgreifender Umbruch','KI ist fast überall besser, verbessert sich selbst und ist schnell überall im Einsatz.',['+32,4 %','17,9 %','−11,5 %','+33,6 %'],'Fast jede:r Fünfte im Büro ohne Job – über die Hälfte des Einkommens geht an die, denen Maschinen und KI gehören.']];
+const lab=['Wirtschaft 2030 · größer als ohne KI','Arbeitslos in Büro- und Bildschirmjobs','Löhne Büro','Löhne Handwerk, Pflege & Co.'];
+document.querySelectorAll('[data-a]').forEach(s=>{
+ const [k,h,l,v,t]=sc[s.dataset.a-1];
+ s.innerHTML=`<div class="stage"><div class="k a">Anhang · Szenario ${k}</div><h2 class="a">${h}</h2><p class="lead a" style="margin-top:1cqw;max-width:80cqw">${l}</p><div class="body"><div class="row" style="--c:4;gap:1.4cqw">${v.map((x,i)=>`<div class="card f${i==3?' hi':''}" style="min-height:17cqw;justify-content:space-between"><div class="big ${i==3?'pk':''}" style="font-size:4.8cqw">${x}</div><p style="font-size:1.75cqw">${lab[i]}</p></div>`).join('')}</div><p class="say f"><b>Heißt:</b> ${t}</p></div>${foot('Quelle: Anthropic Institute (Sept. 2026) · USA · Löhne: Unterschied zu einer Welt ohne KI')}</div>`;
+});
+
+
+// Folie 18: Erarbeitung
+const SIT={
+ 'Studienwahl':['Du schwankst zwischen zwei Studiengängen und musst dich bis zur Bewerbungsfrist entscheiden.',{
+  S:['Module, Zulassung und Fristen beider Studiengänge in einer Tabelle gegenüberstellen lassen','sich ungewöhnliche Alternativen vorschlagen lassen, an die man nicht gedacht hat'],
+  A:['das eigene Bauchgefühl ausformulieren und weitere Richtungen weiterspinnen lassen','die harten Fakten – NC, Fristen, Inhalte – zusammentragen lassen'],
+  O:['Kriterien gewichten und eine Entscheidungsmatrix durchrechnen lassen','fragen lassen: Wie würde sich mein Alltag in beiden Studiengängen anfühlen?'],
+  P:['ein Gespräch mit Studierenden vorbereiten: Welche Fragen stelle ich?','Pro und Contra nüchtern auflisten lassen – ich entscheide']}],
+ 'Praktikum':['Du bewirbst dich um ein Praktikum und musst ein Anschreiben schreiben.',{
+  S:['den eigenen Entwurf auf Lücken, Fehler und Belege prüfen lassen','einen überraschenden Einstieg vorschlagen lassen'],
+  A:['Ideen für einen originellen Einstieg weiterspinnen lassen','die Anforderungen der Ausschreibung Punkt für Punkt abgleichen lassen'],
+  O:['den Aufbau planen: Welche Argumente in welcher Reihenfolge?','fragen lassen: Wie wirkt mein Text auf die Person, die ihn liest?'],
+  P:['sich ins Unternehmen einfühlen: Was ist denen wichtig?','die eigenen Argumente logisch ordnen und gewichten lassen']}],
+ 'Gruppenreferat':['Ihr bereitet zu viert ein Referat vor und müsst die Arbeit aufteilen.',{
+  S:['Quellen und Fakten strukturiert sammeln und prüfen lassen','Ideen für einen packenden Einstieg liefern lassen'],
+  A:['ungewöhnliche Präsentationsformen weiterspinnen lassen','Gliederung und Zeitplan im Detail ausarbeiten lassen'],
+  O:['Zeitplan und Aufgabenverteilung durchplanen lassen','fragen lassen: Wer im Team braucht was, damit es gut läuft?'],
+  P:['das Teamgespräch vorbereiten: Wer passt zu welcher Aufgabe?','Aufgaben, Fristen und Zuständigkeiten nüchtern auflisten lassen']}]
+};
+const QT={S:['S-Typ','Wie nutzt ein S-Typ hier KI, um wahrzunehmen?'],A:['A-Typ','Wie nutzt ein A-Typ hier KI, um wahrzunehmen?'],O:['O-Typ','Wie nutzt ein O-Typ hier KI, um zu entscheiden und zu handeln?'],P:['P-Typ','Wie nutzt ein P-Typ hier KI, um zu entscheiden und zu handeln?']};
+const esc=(t)=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qs=[...document.querySelectorAll('#qd .q')];
+qs.forEach(q=>{const k=q.dataset.k;q.innerHTML=`<div class="hd"><span class="L">${k}</span><span>${QT[k][1]}</span></div><div class="ed" contenteditable="true" spellcheck="false"></div><div class="ex"></div><button type="button">Beispiel</button>`;
+ q.querySelector('button').addEventListener('click',e=>{e.stopPropagation();q.classList.toggle('show');e.target.textContent=q.classList.contains('show')?'Eure Ideen':'Beispiel'})});
+const store={};let cs='Studienwahl';
+const sitx=document.getElementById('sitx'),sw=document.getElementById('sw');
+function loadSit(name){
+ store[cs]={sit:sitx.textContent,q:qs.map(q=>q.querySelector('.ed').textContent)};
+ cs=name;const [txt,ex]=SIT[name];const st=store[name];
+ sitx.textContent=st?st.sit:txt;
+ qs.forEach((q,i)=>{const k=q.dataset.k;q.querySelector('.ed').textContent=st?st.q[i]:'';q.querySelector('.ex').innerHTML=`<b>Fördern:</b> ${esc(ex[k][0])}<br><b>Ergänzen:</b> ${esc(ex[k][1])}`;q.classList.remove('show');q.querySelector('button').textContent='Beispiel'});
+ sw.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===name));
+}
+sw.innerHTML=Object.keys(SIT).map(n=>`<button type="button" data-s="${n}">${n}</button>`).join('');
+sw.querySelectorAll('button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();loadSit(b.dataset.s)}));
+sitx.textContent=SIT[cs][0];store[cs]=null;loadSit(cs);
+const slides=[...deck.querySelectorAll('.slide')];
+const N=slides.length;
+slides.forEach(s=>s.querySelectorAll('.a').forEach((e,i)=>e.style.setProperty('--d',(100+Math.min(i,8)*110)+'ms')));
+const frags=(s)=>[...s.querySelectorAll('.f')];
+
+let cur=-1;
+const ct=document.getElementById('ct'),prog=document.getElementById('prog'),nt=document.getElementById('nt'),tm=document.getElementById('tm'),stepsEl=document.getElementById('steps');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function count(root){
+ root.querySelectorAll('[data-c]').forEach(e=>{
+  const to=+e.dataset.c;
+  if(reduce){e.textContent=to;return}
+  const t0=performance.now(),d=1200;
+  const st=(t)=>{const p=Math.min(1,(t-t0)/d);e.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)};
+  requestAnimationFrame(st);
+ });
+}
+function dots(){const f=frags(slides[cur]);stepsEl.innerHTML=f.map(x=>`<i class="${x.classList.contains('in')?'in':''}"></i>`).join('')}
+function reveal(el){el.classList.add('in');count(el);dots()}
+
+let timer=null,left=0;
+function setTimer(s){
+ clearInterval(timer);timer=null;tm.className='';
+ const m=+s.dataset.t||0;
+ if(!m){tm.style.display='none';return}
+ left=m*60;tm.style.display='block';tm.textContent=`${m}:00 starten`;
+}
+function show(){const mm=Math.floor(Math.max(left,0)/60),ss=String(Math.max(left,0)%60).padStart(2,'0');tm.textContent=`${mm}:${ss}`}
+function tick(){left--;show();if(left<=0){clearInterval(timer);timer=null;tm.className='end';tm.textContent='Zeit!'}}
+tm.addEventListener('click',e=>{
+ e.stopPropagation();
+ if(tm.className==='end'){setTimer(slides[cur]);return}
+ if(timer){clearInterval(timer);timer=null;tm.className='';show();tm.textContent+=' ▸'}
+ else{tm.className='run';show();timer=setInterval(tick,1000)}
+});
+
+function activate(i){
+ if(i===cur)return;
+ const back=cur>=0&&i<cur;
+ cur=i;
+ slides.forEach((s,j)=>{if(j!==i){s.classList.remove('on')}});
+ const s=slides[i];
+ frags(s).forEach(f=>f.classList.toggle('in',back));
+ s.classList.add('on');
+ if(back)count(s);
+ ct.textContent=`${i+1} / ${N}`;prog.style.width=((i+1)/N*100)+'%';
+ nt.textContent=s.dataset.n||'';
+ setTimer(s);dots();
+ try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)activate(slides.indexOf(e.target))}),{root:deck,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+function go(i){i=Math.max(0,Math.min(N-1,i));slides[i].scrollIntoView({behavior:'smooth',inline:'start'})}
+function next(){const f=frags(slides[cur]).find(x=>!x.classList.contains('in'));if(f)reveal(f);else go(cur+1)}
+function prev(){const f=frags(slides[cur]).filter(x=>x.classList.contains('in')).pop();if(f){f.classList.remove('in');dots()}else go(cur-1)}
+document.getElementById('pv').onclick=(e)=>{e.stopPropagation();prev()};
+document.getElementById('nx').onclick=(e)=>{e.stopPropagation();next()};
+const notes=document.getElementById('notes');
+document.getElementById('nb').onclick=(e)=>{e.stopPropagation();notes.classList.toggle('open')};
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}}
+document.getElementById('fs').onclick=(e)=>{e.stopPropagation();full()};
+deck.addEventListener('click',(e)=>{if(e.target.closest('button,[contenteditable]'))return;next()});
+addEventListener('keydown',e=>{
+ if(e.target.isContentEditable||/INPUT|TEXTAREA/.test(e.target.tagName)){if(e.key==='Escape')e.target.blur();return}
+ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+ else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
+ else if(e.key==='ArrowDown'){e.preventDefault();go(cur+1)}
+ else if(e.key==='ArrowUp'){e.preventDefault();go(cur-1)}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
+ else if(e.key==='n'||e.key==='N')notes.classList.toggle('open');
+ else if(e.key==='f'||e.key==='F')full();
+ else if(e.key==='t'||e.key==='T'){if(tm.style.display!=='none')tm.click()}
+});
+let hide=0;
+addEventListener('mousemove',()=>{document.body.classList.add('mv');clearTimeout(hide);hide=setTimeout(()=>document.body.classList.remove('mv'),1800)});
+addEventListener('resize',()=>slides[cur].scrollIntoView({inline:'start'}));
+const h=parseInt(location.hash.slice(1));
+const start=h>1&&h<=N?h-1:0;
+if(start)deck.scrollLeft=slides[start].offsetLeft;
+activate(start);
+}
+</script>
+</body>
+</html>
