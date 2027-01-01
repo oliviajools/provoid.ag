@@ -185,3 +185,15 @@ Teilnehmende bauen unter `/werkstatt` eigene KI-Projekte aus den Bausteinen des 
 * Änderungen nach der Freigabe bleiben live, werden der Coach aber markiert.
 * Jede Projekt-KI bekommt feste Schutzregeln für Minderjährige vorangestellt (`lib/werkstatt-prompt.ts`, `RAHMEN`).
 * Datenbank: `db/werkstatt.sql` einmal ausführen. Modell optional über `WERKSTATT_MODEL`.
+
+### Eigene Apps (apps.provoid.de)
+
+Im Schritt „Deine App“ baut jede Person eine eigene Web-App um ihre KI herum:
+
+* **Baukasten** (`lib/app-vorlagen.ts`): Name, Icon, Farbe, Stil und Bildschirme (Chat, News, Plan, Notizen, Foto, Info). Daraus entsteht der Code einer kompletten App.
+* **App-Bauer-KI** (`app/api/werkstatt/[id]/bauen`, `lib/app-bauer.ts`): ändert den Code nach Wünschen, speichert jede Fassung (`projekt_versionen`). Tageslimit `WERKSTATT_BAULIMIT` (40), Modell `WERKSTATT_BAU_MODEL`.
+* **Code**: der echte HTML-Code zum Selbstbearbeiten.
+* In jeder App steckt `provoid.js` (`lib/app-sdk.ts`): `provoid.ki()`, `provoid.foto()`, `provoid.speichern()/laden()`, `provoid.zeige()`. Kein API-Schlüssel im Browser.
+* Vorschau in der Werkstatt: abgeschottetes iframe ohne eigene Herkunft; die KI läuft über die Seite drumherum (Login, Wochenlimit).
+* Fertige Apps: `apps.provoid.de/<adresse>/` (Middleware leitet auf `app/app-host`), nur nach Freigabe, mit Manifest, Icons und Service Worker zum Installieren. Eigene Herkunft, damit der Code der Teilnehmenden nie an die Cookies von ag.provoid.de kommt.
+* Einrichtung: `db/werkstatt-apps.sql` ausführen, in Vercel die Domain `apps.provoid.de` zum Projekt hinzufügen, beim Domain-Anbieter einen CNAME `apps` auf `cname.vercel-dns.com`.

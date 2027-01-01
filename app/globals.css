@@ -846,3 +846,44 @@ details.card > summary { padding: 14px 22px; cursor: pointer; color: var(--text)
 @media (max-width: 700px) { .ws-meta { grid-template-columns: 1fr; } .ws-app-logo { width: 56px; height: 56px; font-size: 28px; } }
 .ws-chat .dp-msg .ws-h { display: inline-block; font-size: 17px; margin-top: 6px; }
 .ws-chat .dp-msg .ws-hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
+
+/* Werkstatt: App-Studio */
+.ws-schritte { display: flex; gap: 10px; flex-wrap: wrap; }
+.ws-schritte a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); text-decoration: none; font-size: 15px; }
+.ws-schritte a b, .ws-nr { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 14px; }
+.ws-nr { width: 34px; height: 34px; font-size: 18px; margin-right: 6px; vertical-align: middle; }
+.ws-schritt { gap: 18px; scroll-margin-top: 20px; }
+.ws-studio { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; }
+.ws-werkzeuge { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.ws-vorschau-spalte { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.ws-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.ws-tabs button { font: inherit; font-size: 15px; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--muted); padding: 10px 14px; cursor: pointer; white-space: nowrap; }
+.ws-tabs button.an { color: var(--text); border-bottom-color: var(--accent); font-weight: 700; }
+.ws-handy { width: 100%; max-width: 380px; aspect-ratio: 9 / 18; margin: 0 auto; border: 10px solid #000; border-radius: 38px; overflow: hidden; background: #000; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
+.ws-handy iframe, .ws-vollbild iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+.ws-vollbild { position: fixed; inset: 0; z-index: 1000; background: #000; }
+.ws-wahl { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ws-wahl legend { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.ws-wahl button { font: inherit; font-size: 22px; min-width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface-2); color: var(--text); cursor: pointer; }
+.ws-wahl button.an { border-color: var(--accent); background: var(--surface); }
+.ws-wahl .ws-text { font-size: 15px; padding: 0 16px; }
+.ws-wahl .ws-punkt { min-width: 36px; width: 36px; height: 36px; border-radius: 50%; border: 3px solid transparent; }
+.ws-wahl .ws-punkt.an { border-color: var(--text); background-clip: padding-box; }
+.ws-wahl input[type=color] { width: 44px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer; }
+.ws-wahl .ws-emoji { width: 64px; flex: none; text-align: center; font-size: 20px; }
+.ws-zweier { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.ws-bau-verlauf { display: flex; flex-direction: column; gap: 10px; max-height: 46vh; overflow-y: auto; padding: 4px 2px; }
+.ws-bau-verlauf .dp-msg { max-width: 92%; }
+.ws-fehler { border: 1px solid #e5484d; }
+.ws-idee { text-align: left; font: inherit; font-size: 15px; background: var(--surface-2); color: var(--text); border: 1px dashed var(--line); border-radius: 12px; padding: 10px 14px; cursor: pointer; }
+.ws-idee:hover { border-color: var(--accent); }
+.ws-code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; line-height: 1.5; min-height: 60vh; white-space: pre; tab-size: 2; }
+.ws-versionen { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ws-versionen li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius); }
+.ws-anleitung { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; border-radius: var(--radius); background: var(--surface-2); }
+.ws-anleitung p { margin: 0; }
+@media (max-width: 960px) {
+  .ws-studio { grid-template-columns: 1fr; }
+  .ws-vorschau-spalte { position: static; order: -1; }
+  .ws-handy { max-width: 340px; }
+}

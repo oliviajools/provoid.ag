@@ -10,7 +10,7 @@ import { freigabe } from "./actions";
 export const metadata: Metadata = { title: "Projekt-Werkstatt" };
 export const dynamic = "force-dynamic";
 
-type Row = { id: string; pseudonym: string; name: string; pitch: string; slug: string; status: "entwurf" | "beantragt" | "live";
+type Row = { id: string; app: boolean; pseudonym: string; name: string; pitch: string; slug: string; status: "entwurf" | "beantragt" | "live";
   geaendert_nach_freigabe: boolean; websuche: boolean; foto: boolean; prompt: string; updated: string; heute: number };
 const STATUS = { entwurf: "Entwurf", beantragt: "wartet auf Freigabe", live: "online" } as const;
 
@@ -20,7 +20,7 @@ export default async function CoachWerkstatt({ searchParams }: { searchParams: P
   const groups = await listGroups();
   const group = await pickGroup(groups, ag);
   const rows = group ? await sql<Row[]>`
-    select p.id, u.pseudonym, p.name, p.pitch, p.slug, p.status, p.geaendert_nach_freigabe, p.prompt,
+    select p.id, u.pseudonym, (p.app_html is not null) as app, p.name, p.pitch, p.slug, p.status, p.geaendert_nach_freigabe, p.prompt,
            coalesce((p.bausteine->>'websuche')::boolean, false) as websuche, coalesce((p.bausteine->>'foto')::boolean, false) as foto,
            to_char(p.updated_at at time zone 'Europe/Berlin', 'DD.MM. HH24:MI') as updated,
            coalesce((select n from projekt_usage x where x.projekt_id = p.id and x.tag = (now() at time zone 'Europe/Berlin')::date), 0)::int as heute
@@ -56,16 +56,16 @@ export default async function CoachWerkstatt({ searchParams }: { searchParams: P
                       <tr key={r.id}>
                         <td>{r.pseudonym}</td>
                         <td>
-                          <details><summary><b>{r.name}</b> · /p/{r.slug}</summary>
+                          <details><summary><b>{r.name}</b> · apps.provoid.de/{r.slug}</summary>
                             <p className="muted" style={{ marginTop: 8 }}>{r.pitch}</p>
-                            <pre className="dp-prompt" style={{ marginTop: 10 }}>{r.prompt}</pre></details>
+                            <pre className="dp-prompt" style={{ marginTop: 10 }}>{r.prompt}</pre>{!r.app && <p className="faint">Noch keine App gebaut.</p>}</details>
                         </td>
                         <td>{STATUS[r.status]}{r.geaendert_nach_freigabe && <><br /><span className="chip live">nach Freigabe geändert</span></>}</td>
                         <td>{[r.websuche && "Websuche", r.foto && "Fotos"].filter(Boolean).join(", ") || "keine"}</td>
                         <td>{r.heute}</td>
                         <td>
                           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                            <Link href={`/p/${r.slug}`} className="btn ghost small" target="_blank">Testen</Link>
+                            <Link href={`/werkstatt/${r.id}/vorschau`} className="btn ghost small" target="_blank">App testen</Link>
                             <form action={freigabe}><input type="hidden" name="id" value={r.id} />
                               {r.status !== "live"
                                 ? <button className="btn small" name="was" value="freigeben" type="submit">Freigeben</button>

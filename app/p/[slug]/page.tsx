@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getUser } from "@/lib/auth";
 import { einstellungen, verbrauchtDieseWoche } from "@/lib/denkpartner";
-import { darfVorschau, projektPerSlug } from "@/lib/werkstatt";
+import { darfVorschau, projektPerSlug, appUrl } from "@/lib/werkstatt";
 import { farbe } from "@/lib/werkstatt-prompt";
 import { ProjektChat } from "@/app/werkstatt/ProjektChat";
 
@@ -23,6 +23,8 @@ export default async function OeffentlichesProjekt({ params }: { params: Promise
   const user = await getUser();
   const vorschau = darfVorschau(user, p);
   if (p.status !== "live" && !vorschau) notFound();
+  // Wer schon eine eigene App gebaut hat: dorthin
+  if (p.app_html) redirect(p.status === "live" ? appUrl(p.slug) : `/werkstatt/${p.id}/vorschau`);
   let rest: number | null = null;
   if (vorschau && user) {
     const { limit } = await einstellungen(user);

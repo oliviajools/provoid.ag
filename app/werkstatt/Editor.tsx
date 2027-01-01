@@ -33,7 +33,7 @@ export function Editor({ p, host, offen = true }: Props) {
         </div>
         <div className="field">
           <label htmlFor="ws-slug">Adresse</label>
-          <div className="ws-slug"><span>{host}/p/</span>
+          <div className="ws-slug"><span>{host}/</span>
             <input type="text" id="ws-slug" name="slug" maxLength={30} required value={meta.slug} placeholder="satura"
               onChange={(e) => { setSlugFix(true); setMeta({ ...meta, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") }); }} />
           </div>
@@ -71,8 +71,7 @@ export function Editor({ p, host, offen = true }: Props) {
         <legend>Extras</legend>
         <label className="check"><input type="checkbox" name="websuche" checked={b.websuche} onChange={(e) => setB({ ...b, websuche: e.target.checked })} />
           <span><b>Websuche:</b> Deine KI darf im Internet nach aktuellen Infos suchen, zum Beispiel für Nachrichten. Sie nennt dann die Quellen.</span></label>
-        <label className="check"><input type="checkbox" name="foto" checked={b.foto} onChange={(e) => setB({ ...b, foto: e.target.checked })} />
-          <span><b>Fotos:</b> Man kann deiner KI ein Foto schicken, zum Beispiel von einer Aufgabe.</span></label>
+        <p className="faint">Fotos kann deine KI immer ansehen, wenn deine App welche schickt.</p>
       </fieldset>
 
       <details className="dp-vorschau">
@@ -80,7 +79,7 @@ export function Editor({ p, host, offen = true }: Props) {
         <pre className="dp-prompt">{prompt}</pre>
       </details>
 
-      <SubmitButton pending="Wird gespeichert" className="btn">{p ? "Speichern" : "Speichern und testen"}</SubmitButton>
+      <SubmitButton pending="Wird gespeichert" className="btn">{p ? "Speichern" : "Speichern und weiter"}</SubmitButton>
     </form>
   );
 

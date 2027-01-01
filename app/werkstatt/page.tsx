@@ -25,8 +25,8 @@ export default async function Werkstatt() {
             <div className="tags"><span className="tag">Werkstatt</span></div>
             <h1>Dein KI-Projekt.</h1>
             <p className="lead">
-              Hier baust du deine eigene KI: Rolle, Wissen, Regeln, fertig. Du testest sie sofort, zeigst sie deiner AG und
-              stellst sie nach der Freigabe online, unter deiner eigenen Adresse auf ag.provoid.de.
+              Hier baust du deine eigene App: erst das Gehirn deiner KI, dann die App drumherum, so wie du sie dir
+              vorstellst. Du testest sie sofort, zeigst sie deiner AG und holst sie nach der Freigabe aufs Handy, unter deiner eigenen Adresse auf apps.provoid.de.
             </p>
             <div className="meta-row"><span>Läuft mit Claude, geschützt für die AG.</span><span>Gespräche werden nicht gespeichert.</span></div>
           </section>

@@ -28,7 +28,7 @@ export async function speichern(_: SaveState, form: FormData): Promise<SaveState
   for (const f of FELDER) roh[f.id] = String(form.get(f.id) ?? "").replace(/\r\n/g, "\n").trim().slice(0, f.max);
   if ((roh.rolle ?? "").length < 10) return { error: "Beschreib in Baustein 01, wer deine KI ist und wie sie spricht." };
   const felder = mitStandard(roh);
-  const bausteine = { websuche: form.get("websuche") === "on", foto: form.get("foto") === "on" };
+  const bausteine = { websuche: form.get("websuche") === "on", foto: true };
   const prompt = bauePrompt(felder, meta.data, bausteine);
 
   const [belegt] = await sql<{ id: string }[]>`select id from projekte where slug = ${meta.data.slug}`;
