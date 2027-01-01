@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = await projektPerSlug(slug);
-  return { title: p && p.status === "live" ? p.name : "KI-Projekt" };
+  return { title: p ? p.name : "KI-Projekt" };
 }
 
 /** Die veröffentlichte Seite eines Werkstatt-Projekts: ag.provoid.de/p/<adresse> */

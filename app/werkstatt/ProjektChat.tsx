@@ -117,9 +117,23 @@ export function ProjektChat({ id, name, begruessung, foto, rest: restStart, hinw
 }
 
 /** Links in Antworten anklickbar machen (wichtig für Quellen aus der Websuche) */
+/** Links klickbar machen und einfaches Markdown (Überschriften, fett, Listen, Trennlinie) lesbar darstellen. */
 function Verlinkt({ text }: { text: string }) {
-  const teile = text.split(/(https?:\/\/[^\s)\]]+)/g);
-  return <>{teile.map((t, i) => /^https?:\/\//.test(t)
-    ? <a key={i} href={t} target="_blank" rel="noreferrer noopener">{t.replace(/^https?:\/\/(www\.)?/, "").slice(0, 60)}</a>
-    : <span key={i}>{t}</span>)}</>;
+  const zeilen = text.trim().split("\n");
+  return <>{zeilen.map((z, i) => {
+    if (/^\s*(-{3,}|\*{3,})\s*$/.test(z)) return <hr key={i} className="ws-hr" />;
+    const h = z.match(/^\s*#{1,6}\s+(.*)$/);
+    if (h) return <b key={i} className="ws-h">{inline(h[1])}{"\n"}</b>;
+    const li = z.match(/^(\s*)[-*•]\s+(.*)$/);
+    if (li) return <span key={i}>{li[1]}• {inline(li[2])}{"\n"}</span>;
+    return <span key={i}>{inline(z)}{i < zeilen.length - 1 ? "\n" : ""}</span>;
+  })}</>;
+}
+
+function inline(text: string) {
+  return text.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)\]]+)/g).map((t, i) => {
+    if (/^\*\*[^*]+\*\*$/.test(t)) return <b key={i}>{t.slice(2, -2)}</b>;
+    if (/^https?:\/\//.test(t)) return <a key={i} href={t} target="_blank" rel="noreferrer noopener">{t.replace(/^https?:\/\/(www\.)?/, "").slice(0, 50)}</a>;
+    return <span key={i}>{t}</span>;
+  });
 }

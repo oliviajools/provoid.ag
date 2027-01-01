@@ -820,7 +820,7 @@ details.card > summary { padding: 14px 22px; cursor: pointer; color: var(--text)
 .ws-slug span { padding: 0 0 0 12px; color: var(--faint); font-size: 14px; white-space: nowrap; }
 .ws-slug input { border: 0; background: transparent; padding-left: 2px; }
 .ws-slug:focus-within { border-color: var(--accent); }
-.ws-farben { display: flex; gap: 10px; align-items: center; border: 0; padding: 0; flex-wrap: wrap; }
+.ws-farben { display: flex; flex-direction: row; gap: 10px; align-items: center; border: 0; padding: 0; flex-wrap: wrap; }
 .ws-farben legend { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
 .ws-farben label { cursor: pointer; padding: 3px; border: 2px solid transparent; border-radius: 50%; }
 .ws-farben label.an { border-color: var(--text); }
@@ -844,3 +844,5 @@ details.card > summary { padding: 14px 22px; cursor: pointer; color: var(--text)
 .ws-app .dp-verlauf { max-height: 62vh; min-height: 340px; }
 .ws-app-fuss { font-size: 13px; text-align: center; }
 @media (max-width: 700px) { .ws-meta { grid-template-columns: 1fr; } .ws-app-logo { width: 56px; height: 56px; font-size: 28px; } }
+.ws-chat .dp-msg .ws-h { display: inline-block; font-size: 17px; margin-top: 6px; }
+.ws-chat .dp-msg .ws-hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }

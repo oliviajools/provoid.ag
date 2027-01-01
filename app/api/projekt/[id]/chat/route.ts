@@ -105,11 +105,18 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const enc = new TextEncoder();
   let buf = "";
   let sucheGemeldet = false;
+  const quellen = new Map<string, string>(); // url -> Titel, aus den Zitaten der Websuche
   const stream = new ReadableStream<Uint8Array>({
     async pull(ctrl) {
       while (true) {
         const { done, value } = await upstream.read();
-        if (done) { ctrl.close(); return; }
+        if (done) {
+          if (quellen.size) {
+            const liste = [...quellen].slice(0, 6).map(([u, t]) => `• ${t ? `${t}: ` : ""}${u}`).join("\n");
+            ctrl.enqueue(enc.encode(`\n\nQuellen:\n${liste}`));
+          }
+          ctrl.close(); return;
+        }
         buf += dec.decode(value, { stream: true });
         const lines = buf.split("\n");
         buf = lines.pop() ?? "";
@@ -120,8 +127,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
             const ev = JSON.parse(line.slice(5).trim());
             if (ev.type === "content_block_delta" && ev.delta?.type === "text_delta" && ev.delta.text) {
               ctrl.enqueue(enc.encode(ev.delta.text)); sent = true;
+            } else if (ev.type === "content_block_delta" && ev.delta?.type === "citations_delta" && ev.delta.citation?.url) {
+              const c = ev.delta.citation as { url: string; title?: string };
+              if (/^https?:\/\//.test(c.url) && !quellen.has(c.url)) quellen.set(c.url, (c.title ?? "").replace(/\s+/g, " ").slice(0, 80));
             } else if (ev.type === "content_block_start" && ev.content_block?.type === "server_tool_use" && !sucheGemeldet) {
-              sucheGemeldet = true; ctrl.enqueue(enc.encode("(sucht im Internet …)\n\n")); sent = true;
+              sucheGemeldet = true; ctrl.enqueue(enc.encode("\n\n(sucht im Internet …)\n\n")); sent = true;
             } else if (ev.type === "error") {
               ctrl.enqueue(enc.encode("\n[Die Antwort wurde unterbrochen. Bitte noch einmal senden.]")); ctrl.close(); return;
             }

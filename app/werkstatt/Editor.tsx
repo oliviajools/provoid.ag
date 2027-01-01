@@ -28,19 +28,19 @@ export function Editor({ p, host, offen = true }: Props) {
       <div className="ws-meta">
         <div className="field">
           <label htmlFor="ws-name">Name deines Projekts</label>
-          <input id="ws-name" name="name" maxLength={40} required value={meta.name} placeholder="z. B. Satura"
+          <input type="text" id="ws-name" name="name" maxLength={40} required value={meta.name} placeholder="z. B. Satura"
             onChange={(e) => setMeta({ ...meta, name: e.target.value, slug: slugFix ? meta.slug : slugVorschlag(e.target.value) })} />
         </div>
         <div className="field">
           <label htmlFor="ws-slug">Adresse</label>
           <div className="ws-slug"><span>{host}/p/</span>
-            <input id="ws-slug" name="slug" maxLength={30} required value={meta.slug} placeholder="satura"
+            <input type="text" id="ws-slug" name="slug" maxLength={30} required value={meta.slug} placeholder="satura"
               onChange={(e) => { setSlugFix(true); setMeta({ ...meta, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") }); }} />
           </div>
         </div>
         <div className="field ws-span">
           <label htmlFor="ws-pitch">Dein Projekt in einem Satz</label>
-          <input id="ws-pitch" name="pitch" maxLength={240} required value={meta.pitch}
+          <input type="text" id="ws-pitch" name="pitch" maxLength={240} required value={meta.pitch}
             placeholder="z. B. Satura hilft allen, einfach die Nachrichten zu finden, die sie interessieren."
             onChange={(e) => setMeta({ ...meta, pitch: e.target.value })} />
         </div>
