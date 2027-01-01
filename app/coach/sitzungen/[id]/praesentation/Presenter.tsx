@@ -222,6 +222,12 @@ function embedUrl(url: string): string | null {
   let yt: string | undefined;
   if (host === "youtu.be") yt = u.pathname.slice(1);
   else if (host === "youtube.com" || host === "youtube-nocookie.com") yt = u.searchParams.get("v") ?? /\/(?:embed|shorts)\/([^/?]+)/.exec(u.pathname)?.[1];
-  if (yt && /^[\w-]{6,20}$/.test(yt)) return `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&cc_load_policy=1&hl=de`;
+  if (yt && /^[\w-]{6,20}$/.test(yt)) {
+    // Optional nur einen Ausschnitt zeigen: start und end in Sekunden (oder t=…)
+    const sec = (v: string | null) => (v && /^\d{1,5}s?$/.test(v) ? String(parseInt(v, 10)) : null);
+    const start = sec(u.searchParams.get("start")) ?? sec(u.searchParams.get("t"));
+    const end = sec(u.searchParams.get("end"));
+    return `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&cc_load_policy=1&hl=de${start ? `&start=${start}` : ""}${end ? `&end=${end}` : ""}`;
+  }
   return null;
 }

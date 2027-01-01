@@ -603,4 +603,47 @@ export const TEMPLATES: Record<string, { label: string; items: Template[] }> = {
       },
     ],
   },
+  // Foliennummern passen zum Foliensatz "KI-AG Jg. 9/10 · Session 4: Vom Bauplan zum Bauen" mit 17 Folien (Stand 16.12.2026).
+  "vom-bauplan-zum-bauen": {
+    label: "Sitzung 4 (Jg. 9/10): Vom Bauplan zum Bauen. Recherche, Vorstellung, Bausteine eines Projekts, Datenschutz",
+    items: [
+      {
+        title: "Ankommen: Wie weit ist deine Recherche?", kind: "grid", slide: 3, until_slide: 3, reveal_slide: null,
+        rows: ["Wie weit ist deine Hausaufgabe (Teil D)?"],
+        options: ["Teil D fertig", "Teil D angefangen", "Teil D fehlt noch", "Zettel nicht dabei"], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Unsere Strom-Funde", kind: "wall", slide: 4, until_slide: 5, reveal_slide: null,
+        rows: ["Wert mit Einheit und Quelle (wer, wo, wann?)"],
+        options: [], solution: null, private: false, homework: false,
+      },
+      {
+        title: "Welcher Baustein ist das?", kind: "grid", slide: 10, until_slide: 10, reveal_slide: 11,
+        rows: [
+          "1: Alle sollen die Seite im Internet aufrufen können.",
+          "2: Die App soll sich die Punkte im Quiz merken.",
+          "3: Der Knopf soll beim Klick die Farbe wechseln.",
+          "4: Die App soll Fragen zu einem Text beantworten.",
+          "5: Man soll die Seite unter einem Namen finden.",
+        ],
+        options: ["Code", "Hosting", "Domain", "Datenbank", "KI-API"], solution: [1, 3, 0, 4, 2], private: false, homework: false,
+      },
+      {
+        title: "Darf das in deine KI?", kind: "grid", slide: 13, until_slide: 13, reveal_slide: 14,
+        rows: [
+          "1: Deine eigene Mitschrift aus Bio.",
+          "2: Die Noten deiner Klasse.",
+          "3: Ein Arbeitsblatt deiner Lehrerin.",
+          "4: Name und Handynummer deiner Mitschülerin.",
+          "5: Dein Stundenplan.",
+        ],
+        options: ["ja", "nein", "nur mit Erlaubnis"], solution: [0, 1, 2, 1, 0], private: false, homework: false,
+      },
+      {
+        title: "Wochenauftrag: Bereit zum Bauen?", kind: "text", slide: 16, until_slide: null, reveal_slide: null,
+        rows: ["Welche Bausteine braucht dein Projekt?", "Welche KI hilft dir bei welchem Teil?", "Welchen ersten kleinen Teil hast du gebaut?"],
+        options: [], solution: null, private: true, homework: true,
+      },
+    ],
+  },
 };

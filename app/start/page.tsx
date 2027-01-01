@@ -53,6 +53,12 @@ const FEATURES: { href?: string; title: string; when: string; text: string }[] =
     text: "Bau dir eine KI, die beim Denken hilft statt die Lösung zu verraten. Zum Beispiel für deine nächste Klausur. Hier testest du ihn auch.",
   },
   {
+    href: "/werkstatt",
+    title: "Projekt-Werkstatt",
+    when: "Neu",
+    text: "Bau dein eigenes KI-Projekt, teste es mit deiner AG und stell es unter deiner eigenen Adresse online.",
+  },
+  {
     title: "Mein Projekt",
     when: "Phase Bauen",
     text: "Dein eigenes KI-Projekt, allein oder im Team. Hier planst du es, hältst Fortschritte fest und zeigst es am Ende beim Showcase.",
@@ -157,8 +163,8 @@ export default async function Start() {
                 </Link>
               ) : f.href ? (
                 <Link href={f.href} className="card tile live-tile" key={f.title}>
-                  <header><h3>{f.title}</h3><span className="chip live">{f.href === "/radar" ? `${radarCount} ${radarCount === 1 ? "Meldung" : "Meldungen"}` : f.href === "/sitzungen" ? `${sessionCount} ${sessionCount === 1 ? "Sitzung" : "Sitzungen"}` : f.href === "/themen" ? `${wishCount} ${wishCount === 1 ? "Wunsch" : "Wünsche"}` : f.href === "/gaeste" ? (guest ? `nächster am ${guest.day}.${guest.month ? " " + guest.month : ""}` : "bald") : f.href === "/denkpartner" ? (dpCount ? `${dpCount} gebaut` : "Neu") : "Offen"}</span></header>
-                  <div className="body"><p>{f.text}</p><span className="tile-cta">{f.href === "/radar" ? "Radar öffnen" : f.href === "/sitzungen" ? "Zu den Sitzungen" : f.href === "/themen" ? "Thema eintragen" : f.href === "/gaeste" ? "Gäste ansehen" : f.href === "/denkpartner" ? "Denkpartner bauen" : "Quelle einreichen"}</span></div>
+                  <header><h3>{f.title}</h3><span className="chip live">{f.href === "/radar" ? `${radarCount} ${radarCount === 1 ? "Meldung" : "Meldungen"}` : f.href === "/sitzungen" ? `${sessionCount} ${sessionCount === 1 ? "Sitzung" : "Sitzungen"}` : f.href === "/themen" ? `${wishCount} ${wishCount === 1 ? "Wunsch" : "Wünsche"}` : f.href === "/gaeste" ? (guest ? `nächster am ${guest.day}.${guest.month ? " " + guest.month : ""}` : "bald") : f.href === "/denkpartner" ? (dpCount ? `${dpCount} gebaut` : "Neu") : f.href === "/werkstatt" ? "Neu" : "Offen"}</span></header>
+                  <div className="body"><p>{f.text}</p><span className="tile-cta">{f.href === "/radar" ? "Radar öffnen" : f.href === "/sitzungen" ? "Zu den Sitzungen" : f.href === "/themen" ? "Thema eintragen" : f.href === "/gaeste" ? "Gäste ansehen" : f.href === "/denkpartner" ? "Denkpartner bauen" : f.href === "/werkstatt" ? "Projekt bauen" : "Quelle einreichen"}</span></div>
                 </Link>
               ) : (
                 <article className="card tile" key={f.title}>

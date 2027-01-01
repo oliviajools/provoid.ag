@@ -175,3 +175,13 @@ Wer den AG-Fonds sehen darf, kann im Depot unter „Benachrichtigungen“ Push-M
 - **Wann gemeldet wird:** nach dem Agenten-Rat bei geänderter oder neuer Kauf-/Verkaufsempfehlung des Richters oder bei einem Kurssprung ab 8 % seit dem letzten Rat (der Wochen-Rat meldet sich immer); nach dem Research-Agent bei Kaufkandidaten und nach jedem Depot-Check. Alle Meldungen stehen zusätzlich im Depot unter „Letzte Meldungen“ (`invest_alarme`).
 - **iPhone:** nur, wenn die Plattform zum Home-Bildschirm hinzugefügt wurde (iOS 16.4 oder neuer).
 - **Einrichten:** `npx web-push generate-vapid-keys` ausführen und in Vercel `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` und `VAPID_SUBJECT` setzen. Die Tabellen legt die App beim ersten Aufruf selbst an.
+
+## Projekt-Werkstatt
+
+Teilnehmende bauen unter `/werkstatt` eigene KI-Projekte aus den Bausteinen des Arbeitsblatts (Rolle, Wissen, gutes Gespräch, Regeln, Begrüßung) und den Extras Websuche und Foto. Jedes Projekt hat eine eigene Adresse `ag.provoid.de/p/<adresse>`.
+
+* Entwurf: nur die Person selbst, ihre AG und die Coaches können es unter der Adresse testen (Wochenlimit wie beim Denkpartner).
+* Veröffentlichen beantragen: die Coach gibt es unter `/coach/werkstatt` frei. Dann ist die Seite ohne Anmeldung erreichbar, mit 100 Nachrichten pro Projekt und Tag (`WERKSTATT_TAGESLIMIT`).
+* Änderungen nach der Freigabe bleiben live, werden der Coach aber markiert.
+* Jede Projekt-KI bekommt feste Schutzregeln für Minderjährige vorangestellt (`lib/werkstatt-prompt.ts`, `RAHMEN`).
+* Datenbank: `db/werkstatt.sql` einmal ausführen. Modell optional über `WERKSTATT_MODEL`.

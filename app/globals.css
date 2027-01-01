@@ -812,3 +812,35 @@ details.card > summary { padding: 14px 22px; cursor: pointer; color: var(--text)
   .rat-zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rat-procontra { grid-template-columns: 1fr; }
 }
+
+/* Projekt-Werkstatt */
+.ws-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+.ws-span { grid-column: 1 / -1; }
+.ws-slug { display: flex; align-items: center; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.ws-slug span { padding: 0 0 0 12px; color: var(--faint); font-size: 14px; white-space: nowrap; }
+.ws-slug input { border: 0; background: transparent; padding-left: 2px; }
+.ws-slug:focus-within { border-color: var(--accent); }
+.ws-farben { display: flex; gap: 10px; align-items: center; border: 0; padding: 0; flex-wrap: wrap; }
+.ws-farben legend { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.ws-farben label { cursor: pointer; padding: 3px; border: 2px solid transparent; border-radius: 50%; }
+.ws-farben label.an { border-color: var(--text); }
+.ws-farben input { position: absolute; opacity: 0; pointer-events: none; }
+.ws-farben span { display: block; width: 28px; height: 28px; border-radius: 50%; }
+.ws-bausteine { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+.ws-bausteine legend { padding: 0 6px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.ws-bausteine b { color: var(--text); }
+.ws-url { font-family: var(--font-display), sans-serif; font-size: 22px; font-weight: 700; word-break: break-all; }
+.ws-bild { display: block; max-width: 220px; max-height: 220px; border-radius: 10px; margin-bottom: 8px; }
+.ws-anhang { display: flex; align-items: center; gap: 12px; }
+.ws-anhang img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+.ws-chat .dp-msg a { color: inherit; text-decoration: underline; word-break: break-all; }
+.ws-app { --ws: var(--accent); min-height: 80vh; }
+.ws-app-inner { max-width: 820px; padding-top: 40px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 24px; }
+.ws-app-kopf { display: flex; gap: 20px; align-items: center; }
+.ws-app-kopf h1 { margin: 0; }
+.ws-app-logo { width: 72px; height: 72px; flex: none; border-radius: 20px; background: var(--ws); color: var(--accent-ink); display: grid; place-items: center; font-family: var(--font-display), sans-serif; font-weight: 800; font-size: 36px; }
+.ws-app .dp-msg.ich { background: var(--ws); }
+.ws-app .btn:not(.ghost) { background: var(--ws); border-color: var(--ws); }
+.ws-app .dp-verlauf { max-height: 62vh; min-height: 340px; }
+.ws-app-fuss { font-size: 13px; text-align: center; }
+@media (max-width: 700px) { .ws-meta { grid-template-columns: 1fr; } .ws-app-logo { width: 56px; height: 56px; font-size: 28px; } }
