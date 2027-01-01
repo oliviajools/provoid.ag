@@ -50,7 +50,7 @@ export async function zaehleOeffentlich(projektId: string) {
 
 /** Adresse, unter der die fertigen Apps laufen (eigene Herkunft, getrennt von der Plattform) */
 export const APPS_HOST = (process.env.APPS_HOST ?? "apps.provoid.de").trim();
-export const appUrl = (slug: string) => `https://${APPS_HOST}/${slug}/`;
+export const appUrl = (slug: string) => `https://${APPS_HOST}/${slug}`;
 
 /** Aufrufe der App-Bauer-KI pro Person und Tag */
 export const BAULIMIT = Number(process.env.WERKSTATT_BAULIMIT ?? 40) || 40;

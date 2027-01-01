@@ -7,7 +7,7 @@ import { verpackeApp } from "@/lib/app-host";
 import { sauberesDesign } from "@/lib/app-vorlagen";
 
 /*
- * Die fertigen Apps der Werkstatt auf apps.provoid.de/<adresse>/ (die Middleware leitet dorthin um).
+ * Die fertigen Apps der Werkstatt auf apps.provoid.de/<adresse> (die Middleware leitet dorthin um).
  * Eigene Herkunft: Der Code der Teilnehmenden kommt so nie an die Logins von ag.provoid.de.
  * Nur freigegebene Apps sind erreichbar.
  */
@@ -57,7 +57,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   if (datei === "manifest.webmanifest") {
     return Response.json({
       name: d.titel, short_name: d.titel.slice(0, 12), description: p.pitch.slice(0, 200), lang: "de",
-      start_url: `/${p.slug}/`, scope: `/${p.slug}/`, id: `/${p.slug}/`, display: "standalone",
+      start_url: `/${p.slug}`, scope: `/${p.slug}`, id: `/${p.slug}`, display: "standalone",
       background_color: d.modus === "hell" ? "#f6f5fb" : "#0f0d1f", theme_color: d.farbe,
       icons: [
         { src: `/${p.slug}/icon-192.png`, sizes: "192x192", type: "image/png" },
@@ -74,7 +74,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     // Minimaler Service Worker: macht die App installierbar, lädt aber immer frisch aus dem Netz
     return new Response(`self.addEventListener("install",function(){self.skipWaiting()});
 self.addEventListener("activate",function(e){e.waitUntil(self.clients.claim())});
-self.addEventListener("fetch",function(){});`, { headers: { "content-type": "text/javascript", "cache-control": "no-cache", "service-worker-allowed": `/${p.slug}/` } });
+self.addEventListener("fetch",function(){});`, { headers: { "content-type": "text/javascript", "cache-control": "no-cache", "service-worker-allowed": `/${p.slug}` } });
   }
   return nichtDa("Diese Seite gibt es in der App nicht.");
 }

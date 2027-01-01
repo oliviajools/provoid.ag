@@ -15,10 +15,9 @@ export function middleware(req: NextRequest) {
     if (pathname === "/") return NextResponse.redirect(new URL(`https://ag.provoid.de/`));
     const m = pathname.match(/^\/([a-z0-9][a-z0-9-]{1,28}[a-z0-9])(\/.*)?$/);
     if (!m) return new NextResponse("Nicht gefunden", { status: 404 });
-    // Ohne Schrägstrich am Ende funktionieren die relativen Pfade (Manifest, Icons) nicht
-    if (!m[2]) return NextResponse.redirect(new URL(`/${m[1]}/`, req.url), 308);
+    // Next.js entfernt den Schrägstrich am Ende schon vorher; /name und /name/datei kommen hier an
     const url = req.nextUrl.clone();
-    url.pathname = `/app-host/${m[1]}${m[2] === "/" ? "" : m[2]}`;
+    url.pathname = `/app-host/${m[1]}${!m[2] || m[2] === "/" ? "" : m[2]}`;
     return NextResponse.rewrite(url);
   }
   // Auf der Plattform selbst läuft nie Code aus den Apps
